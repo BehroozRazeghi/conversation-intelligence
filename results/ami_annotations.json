@@ -1,0 +1,1160 @@
+{
+ "overlap": {
+  "train": {
+   "meetings": 136,
+   "hours": 80.67277428944445,
+   "speech_hours": 66.03603027777778,
+   "overlap_share_of_speech": 0.13388600076063686,
+   "overlap_share_min": 0.027429657626593756,
+   "overlap_share_max": 0.30544432415511186,
+   "floor": {
+    "strict": {
+     "der": 0.12837285844426807,
+     "ci95": [
+      0.118643410102498,
+      0.13832778724244696
+     ],
+     "scored_share_of_speaker_time": 1.0
+    },
+    "collar_0.25": {
+     "der": 0.07853519932202302,
+     "ci95": [
+      0.0701171227709016,
+      0.08729076018660663
+     ],
+     "scored_share_of_speaker_time": 0.7717355020314313
+    },
+    "collar_0.25_no_overlap": {
+     "der": 2.1482158589220203e-17,
+     "ci95": [
+      1.2355778176616347e-17,
+      3.1434391150376425e-17
+     ],
+     "scored_share_of_speaker_time": 0.6548673403168818
+    }
+   },
+   "per_meeting": {
+    "IS1000a": {
+     "overlap_share_of_speech": 0.1079853992699639,
+     "single_speaker_der_floor": 0.10390716013979763,
+     "speakers": 4
+    },
+    "IS1000b": {
+     "overlap_share_of_speech": 0.10082780131283763,
+     "single_speaker_der_floor": 0.09777663807468433,
+     "speakers": 4
+    },
+    "IS1000c": {
+     "overlap_share_of_speech": 0.08834420342547784,
+     "single_speaker_der_floor": 0.08774633369732833,
+     "speakers": 4
+    },
+    "IS1000d": {
+     "overlap_share_of_speech": 0.13151614835379133,
+     "single_speaker_der_floor": 0.12378008905402067,
+     "speakers": 4
+    },
+    "IS1001a": {
+     "overlap_share_of_speech": 0.09396075559217565,
+     "single_speaker_der_floor": 0.0936021906895696,
+     "speakers": 4
+    },
+    "IS1001b": {
+     "overlap_share_of_speech": 0.08293927794040382,
+     "single_speaker_der_floor": 0.07943873076616426,
+     "speakers": 4
+    },
+    "IS1001c": {
+     "overlap_share_of_speech": 0.08250842552891112,
+     "single_speaker_der_floor": 0.07983438869946363,
+     "speakers": 4
+    },
+    "IS1001d": {
+     "overlap_share_of_speech": 0.1379137997101119,
+     "single_speaker_der_floor": 0.1278895750090816,
+     "speakers": 4
+    },
+    "IS1002b": {
+     "overlap_share_of_speech": 0.06368899125180176,
+     "single_speaker_der_floor": 0.0624963526586313,
+     "speakers": 4
+    },
+    "IS1002c": {
+     "overlap_share_of_speech": 0.0836116875478572,
+     "single_speaker_der_floor": 0.08297800889413574,
+     "speakers": 4
+    },
+    "IS1002d": {
+     "overlap_share_of_speech": 0.11522251941924957,
+     "single_speaker_der_floor": 0.1082113527739398,
+     "speakers": 4
+    },
+    "IS1003a": {
+     "overlap_share_of_speech": 0.1305973941500501,
+     "single_speaker_der_floor": 0.12016238643679818,
+     "speakers": 4
+    },
+    "IS1003b": {
+     "overlap_share_of_speech": 0.0975685759973764,
+     "single_speaker_der_floor": 0.09548428251420489,
+     "speakers": 4
+    },
+    "IS1003c": {
+     "overlap_share_of_speech": 0.11997727507488876,
+     "single_speaker_der_floor": 0.11342601867061991,
+     "speakers": 4
+    },
+    "IS1003d": {
+     "overlap_share_of_speech": 0.2862674384425807,
+     "single_speaker_der_floor": 0.24465109924126927,
+     "speakers": 4
+    },
+    "IS1004a": {
+     "overlap_share_of_speech": 0.03834287477289096,
+     "single_speaker_der_floor": 0.038514148222614154,
+     "speakers": 4
+    },
+    "IS1004b": {
+     "overlap_share_of_speech": 0.07960258372461006,
+     "single_speaker_der_floor": 0.0753240647457858,
+     "speakers": 4
+    },
+    "IS1004c": {
+     "overlap_share_of_speech": 0.11873323544823981,
+     "single_speaker_der_floor": 0.11177522373478117,
+     "speakers": 4
+    },
+    "IS1004d": {
+     "overlap_share_of_speech": 0.14755494066939892,
+     "single_speaker_der_floor": 0.13729270671945906,
+     "speakers": 4
+    },
+    "IS1005a": {
+     "overlap_share_of_speech": 0.09410382898755063,
+     "single_speaker_der_floor": 0.09579439252336522,
+     "speakers": 4
+    },
+    "IS1005b": {
+     "overlap_share_of_speech": 0.08825437673447283,
+     "single_speaker_der_floor": 0.08834113705725032,
+     "speakers": 4
+    },
+    "IS1005c": {
+     "overlap_share_of_speech": 0.08214690539634371,
+     "single_speaker_der_floor": 0.08323132083068191,
+     "speakers": 4
+    },
+    "IS1006a": {
+     "overlap_share_of_speech": 0.22271016311166872,
+     "single_speaker_der_floor": 0.2157257828333115,
+     "speakers": 4
+    },
+    "IS1006b": {
+     "overlap_share_of_speech": 0.11583880447012847,
+     "single_speaker_der_floor": 0.11819556694377306,
+     "speakers": 4
+    },
+    "IS1006c": {
+     "overlap_share_of_speech": 0.1687287190767477,
+     "single_speaker_der_floor": 0.16506070776244292,
+     "speakers": 4
+    },
+    "IS1006d": {
+     "overlap_share_of_speech": 0.30544432415511186,
+     "single_speaker_der_floor": 0.26644628257323105,
+     "speakers": 4
+    },
+    "IS1007a": {
+     "overlap_share_of_speech": 0.1431278112841876,
+     "single_speaker_der_floor": 0.13657933514823056,
+     "speakers": 4
+    },
+    "IS1007b": {
+     "overlap_share_of_speech": 0.15463402212560462,
+     "single_speaker_der_floor": 0.1444144987412042,
+     "speakers": 4
+    },
+    "IS1007c": {
+     "overlap_share_of_speech": 0.1328631510108349,
+     "single_speaker_der_floor": 0.1283850519643247,
+     "speakers": 4
+    },
+    "IS1007d": {
+     "overlap_share_of_speech": 0.15975818894070032,
+     "single_speaker_der_floor": 0.15278047737521364,
+     "speakers": 4
+    },
+    "ES2002a": {
+     "overlap_share_of_speech": 0.09992939165335077,
+     "single_speaker_der_floor": 0.09343380462003269,
+     "speakers": 4
+    },
+    "ES2002b": {
+     "overlap_share_of_speech": 0.11458413926498955,
+     "single_speaker_der_floor": 0.11001602085925027,
+     "speakers": 4
+    },
+    "ES2002c": {
+     "overlap_share_of_speech": 0.10100830310669019,
+     "single_speaker_der_floor": 0.09851642084903593,
+     "speakers": 4
+    },
+    "ES2002d": {
+     "overlap_share_of_speech": 0.14607996426178324,
+     "single_speaker_der_floor": 0.1343489279073213,
+     "speakers": 4
+    },
+    "ES2003a": {
+     "overlap_share_of_speech": 0.03343836215344268,
+     "single_speaker_der_floor": 0.03423022043621335,
+     "speakers": 4
+    },
+    "ES2003b": {
+     "overlap_share_of_speech": 0.04741296197107751,
+     "single_speaker_der_floor": 0.04679243356393528,
+     "speakers": 4
+    },
+    "ES2003c": {
+     "overlap_share_of_speech": 0.043649933183731414,
+     "single_speaker_der_floor": 0.043035763404640874,
+     "speakers": 4
+    },
+    "ES2003d": {
+     "overlap_share_of_speech": 0.061453867943106054,
+     "single_speaker_der_floor": 0.0612806901128075,
+     "speakers": 4
+    },
+    "ES2005a": {
+     "overlap_share_of_speech": 0.12502967476457985,
+     "single_speaker_der_floor": 0.11573717724441931,
+     "speakers": 4
+    },
+    "ES2005b": {
+     "overlap_share_of_speech": 0.11543968794746368,
+     "single_speaker_der_floor": 0.11105551458969659,
+     "speakers": 4
+    },
+    "ES2005c": {
+     "overlap_share_of_speech": 0.16418315354375299,
+     "single_speaker_der_floor": 0.15512168694782427,
+     "speakers": 4
+    },
+    "ES2005d": {
+     "overlap_share_of_speech": 0.15795788730737528,
+     "single_speaker_der_floor": 0.14194295096528434,
+     "speakers": 4
+    },
+    "ES2006a": {
+     "overlap_share_of_speech": 0.09178821202484744,
+     "single_speaker_der_floor": 0.08676277330814354,
+     "speakers": 4
+    },
+    "ES2006b": {
+     "overlap_share_of_speech": 0.11118338185797803,
+     "single_speaker_der_floor": 0.10880676459628172,
+     "speakers": 4
+    },
+    "ES2006c": {
+     "overlap_share_of_speech": 0.1426664034413248,
+     "single_speaker_der_floor": 0.13658363723629968,
+     "speakers": 4
+    },
+    "ES2006d": {
+     "overlap_share_of_speech": 0.23135574185480476,
+     "single_speaker_der_floor": 0.21046678265537555,
+     "speakers": 4
+    },
+    "ES2007a": {
+     "overlap_share_of_speech": 0.09311201086225161,
+     "single_speaker_der_floor": 0.08864809426663445,
+     "speakers": 4
+    },
+    "ES2007b": {
+     "overlap_share_of_speech": 0.10203538842303596,
+     "single_speaker_der_floor": 0.09780775716694774,
+     "speakers": 4
+    },
+    "ES2007c": {
+     "overlap_share_of_speech": 0.09858886749740882,
+     "single_speaker_der_floor": 0.09821185830324515,
+     "speakers": 4
+    },
+    "ES2007d": {
+     "overlap_share_of_speech": 0.12135505580279977,
+     "single_speaker_der_floor": 0.11703304841815396,
+     "speakers": 4
+    },
+    "ES2008a": {
+     "overlap_share_of_speech": 0.03728333011147627,
+     "single_speaker_der_floor": 0.03804671228800959,
+     "speakers": 4
+    },
+    "ES2008b": {
+     "overlap_share_of_speech": 0.05765146209572742,
+     "single_speaker_der_floor": 0.05825048519545623,
+     "speakers": 4
+    },
+    "ES2008c": {
+     "overlap_share_of_speech": 0.11052042368745814,
+     "single_speaker_der_floor": 0.10998870783962,
+     "speakers": 4
+    },
+    "ES2008d": {
+     "overlap_share_of_speech": 0.10191076776058375,
+     "single_speaker_der_floor": 0.10047193296764531,
+     "speakers": 4
+    },
+    "ES2009a": {
+     "overlap_share_of_speech": 0.11716990746067434,
+     "single_speaker_der_floor": 0.11403815348769411,
+     "speakers": 4
+    },
+    "ES2009b": {
+     "overlap_share_of_speech": 0.0764999432913708,
+     "single_speaker_der_floor": 0.07516295796808457,
+     "speakers": 4
+    },
+    "ES2009c": {
+     "overlap_share_of_speech": 0.07345229196030537,
+     "single_speaker_der_floor": 0.07336689262788224,
+     "speakers": 4
+    },
+    "ES2009d": {
+     "overlap_share_of_speech": 0.14077849860982428,
+     "single_speaker_der_floor": 0.13354211836505278,
+     "speakers": 4
+    },
+    "ES2010a": {
+     "overlap_share_of_speech": 0.08492955682555678,
+     "single_speaker_der_floor": 0.08563826732768078,
+     "speakers": 4
+    },
+    "ES2010b": {
+     "overlap_share_of_speech": 0.08210403726708163,
+     "single_speaker_der_floor": 0.08081462196201827,
+     "speakers": 4
+    },
+    "ES2010c": {
+     "overlap_share_of_speech": 0.10755069509773225,
+     "single_speaker_der_floor": 0.10605494300130854,
+     "speakers": 4
+    },
+    "ES2010d": {
+     "overlap_share_of_speech": 0.1899885218722106,
+     "single_speaker_der_floor": 0.18429977321432287,
+     "speakers": 4
+    },
+    "ES2012a": {
+     "overlap_share_of_speech": 0.029826632697445257,
+     "single_speaker_der_floor": 0.030347459329181956,
+     "speakers": 4
+    },
+    "ES2012b": {
+     "overlap_share_of_speech": 0.063307776560789,
+     "single_speaker_der_floor": 0.06512880832606968,
+     "speakers": 4
+    },
+    "ES2012c": {
+     "overlap_share_of_speech": 0.11210216239344256,
+     "single_speaker_der_floor": 0.11229602793157213,
+     "speakers": 4
+    },
+    "ES2012d": {
+     "overlap_share_of_speech": 0.14570285090568846,
+     "single_speaker_der_floor": 0.14502510776340902,
+     "speakers": 4
+    },
+    "ES2013a": {
+     "overlap_share_of_speech": 0.07354972995280841,
+     "single_speaker_der_floor": 0.06907092506598017,
+     "speakers": 4
+    },
+    "ES2013b": {
+     "overlap_share_of_speech": 0.07259136499387175,
+     "single_speaker_der_floor": 0.07352870615706972,
+     "speakers": 4
+    },
+    "ES2013c": {
+     "overlap_share_of_speech": 0.06433249678643585,
+     "single_speaker_der_floor": 0.0652062998583821,
+     "speakers": 4
+    },
+    "ES2013d": {
+     "overlap_share_of_speech": 0.08498289687657685,
+     "single_speaker_der_floor": 0.0831067836370056,
+     "speakers": 4
+    },
+    "ES2014a": {
+     "overlap_share_of_speech": 0.053312026145361985,
+     "single_speaker_der_floor": 0.0532596207441789,
+     "speakers": 4
+    },
+    "ES2014b": {
+     "overlap_share_of_speech": 0.0855428069006564,
+     "single_speaker_der_floor": 0.08411444005401852,
+     "speakers": 4
+    },
+    "ES2014c": {
+     "overlap_share_of_speech": 0.11137156415862878,
+     "single_speaker_der_floor": 0.1072573031540699,
+     "speakers": 4
+    },
+    "ES2014d": {
+     "overlap_share_of_speech": 0.09702673120008296,
+     "single_speaker_der_floor": 0.09382761012161958,
+     "speakers": 4
+    },
+    "ES2015a": {
+     "overlap_share_of_speech": 0.0954031632629078,
+     "single_speaker_der_floor": 0.10276333962403383,
+     "speakers": 4
+    },
+    "ES2015b": {
+     "overlap_share_of_speech": 0.13511498881879422,
+     "single_speaker_der_floor": 0.13431614141002893,
+     "speakers": 4
+    },
+    "ES2015c": {
+     "overlap_share_of_speech": 0.14872446694140778,
+     "single_speaker_der_floor": 0.14434239336140928,
+     "speakers": 4
+    },
+    "ES2015d": {
+     "overlap_share_of_speech": 0.2581429021089096,
+     "single_speaker_der_floor": 0.23852027976050733,
+     "speakers": 4
+    },
+    "ES2016a": {
+     "overlap_share_of_speech": 0.07474085663993678,
+     "single_speaker_der_floor": 0.07246324229698167,
+     "speakers": 4
+    },
+    "ES2016b": {
+     "overlap_share_of_speech": 0.04414609106017387,
+     "single_speaker_der_floor": 0.04589732766178392,
+     "speakers": 4
+    },
+    "ES2016c": {
+     "overlap_share_of_speech": 0.05429827792614476,
+     "single_speaker_der_floor": 0.054336052948124554,
+     "speakers": 4
+    },
+    "ES2016d": {
+     "overlap_share_of_speech": 0.12089034462112719,
+     "single_speaker_der_floor": 0.11850857244863837,
+     "speakers": 4
+    },
+    "TS3005a": {
+     "overlap_share_of_speech": 0.11472258909684376,
+     "single_speaker_der_floor": 0.11417075676292641,
+     "speakers": 4
+    },
+    "TS3005b": {
+     "overlap_share_of_speech": 0.14608546332428093,
+     "single_speaker_der_floor": 0.1373760573870422,
+     "speakers": 4
+    },
+    "TS3005c": {
+     "overlap_share_of_speech": 0.14533762756418592,
+     "single_speaker_der_floor": 0.13775873372670405,
+     "speakers": 4
+    },
+    "TS3005d": {
+     "overlap_share_of_speech": 0.2657723200007203,
+     "single_speaker_der_floor": 0.2329034576655392,
+     "speakers": 4
+    },
+    "TS3006a": {
+     "overlap_share_of_speech": 0.16293891555015103,
+     "single_speaker_der_floor": 0.15429043661907216,
+     "speakers": 4
+    },
+    "TS3006b": {
+     "overlap_share_of_speech": 0.2081096361729767,
+     "single_speaker_der_floor": 0.18631425392119372,
+     "speakers": 4
+    },
+    "TS3006c": {
+     "overlap_share_of_speech": 0.20789367663900804,
+     "single_speaker_der_floor": 0.18735515483258616,
+     "speakers": 4
+    },
+    "TS3006d": {
+     "overlap_share_of_speech": 0.244568720069833,
+     "single_speaker_der_floor": 0.2110918388034142,
+     "speakers": 4
+    },
+    "TS3007a": {
+     "overlap_share_of_speech": 0.09339924929048793,
+     "single_speaker_der_floor": 0.09039430403464191,
+     "speakers": 4
+    },
+    "TS3007b": {
+     "overlap_share_of_speech": 0.07464041018194921,
+     "single_speaker_der_floor": 0.07508361975986286,
+     "speakers": 4
+    },
+    "TS3007c": {
+     "overlap_share_of_speech": 0.14501482877010552,
+     "single_speaker_der_floor": 0.14084357277882717,
+     "speakers": 4
+    },
+    "TS3007d": {
+     "overlap_share_of_speech": 0.19013850367038798,
+     "single_speaker_der_floor": 0.17387910284859126,
+     "speakers": 4
+    },
+    "TS3008a": {
+     "overlap_share_of_speech": 0.12375547928913594,
+     "single_speaker_der_floor": 0.11722710501844746,
+     "speakers": 4
+    },
+    "TS3008b": {
+     "overlap_share_of_speech": 0.12231674745276593,
+     "single_speaker_der_floor": 0.11675534935737866,
+     "speakers": 4
+    },
+    "TS3008c": {
+     "overlap_share_of_speech": 0.17612463940052986,
+     "single_speaker_der_floor": 0.16715154944326394,
+     "speakers": 4
+    },
+    "TS3008d": {
+     "overlap_share_of_speech": 0.18929409352862084,
+     "single_speaker_der_floor": 0.17298063047958484,
+     "speakers": 4
+    },
+    "TS3009a": {
+     "overlap_share_of_speech": 0.186800822419012,
+     "single_speaker_der_floor": 0.16988308023115145,
+     "speakers": 4
+    },
+    "TS3009b": {
+     "overlap_share_of_speech": 0.19395214155686213,
+     "single_speaker_der_floor": 0.18438169530381515,
+     "speakers": 4
+    },
+    "TS3009c": {
+     "overlap_share_of_speech": 0.20904446766515655,
+     "single_speaker_der_floor": 0.1977085370965484,
+     "speakers": 4
+    },
+    "TS3009d": {
+     "overlap_share_of_speech": 0.2429538681740152,
+     "single_speaker_der_floor": 0.219023041957584,
+     "speakers": 4
+    },
+    "TS3010a": {
+     "overlap_share_of_speech": 0.04845689805910117,
+     "single_speaker_der_floor": 0.047111259216062115,
+     "speakers": 4
+    },
+    "TS3010b": {
+     "overlap_share_of_speech": 0.027429657626593756,
+     "single_speaker_der_floor": 0.027060155981190014,
+     "speakers": 4
+    },
+    "TS3010c": {
+     "overlap_share_of_speech": 0.07325571329639914,
+     "single_speaker_der_floor": 0.07055455356125175,
+     "speakers": 4
+    },
+    "TS3010d": {
+     "overlap_share_of_speech": 0.06416559315052862,
+     "single_speaker_der_floor": 0.06293574214740287,
+     "speakers": 4
+    },
+    "TS3011a": {
+     "overlap_share_of_speech": 0.06947921778694564,
+     "single_speaker_der_floor": 0.0684575927102542,
+     "speakers": 4
+    },
+    "TS3011b": {
+     "overlap_share_of_speech": 0.12322693636693484,
+     "single_speaker_der_floor": 0.11631181941132969,
+     "speakers": 4
+    },
+    "TS3011c": {
+     "overlap_share_of_speech": 0.10817903189037362,
+     "single_speaker_der_floor": 0.10057092865897975,
+     "speakers": 4
+    },
+    "TS3011d": {
+     "overlap_share_of_speech": 0.13263939934894378,
+     "single_speaker_der_floor": 0.12477454190361241,
+     "speakers": 4
+    },
+    "TS3012a": {
+     "overlap_share_of_speech": 0.0727484989993318,
+     "single_speaker_der_floor": 0.07007041161326266,
+     "speakers": 4
+    },
+    "TS3012b": {
+     "overlap_share_of_speech": 0.16258808809729533,
+     "single_speaker_der_floor": 0.14920495771384595,
+     "speakers": 4
+    },
+    "TS3012c": {
+     "overlap_share_of_speech": 0.17076214954884716,
+     "single_speaker_der_floor": 0.15741583635736364,
+     "speakers": 4
+    },
+    "TS3012d": {
+     "overlap_share_of_speech": 0.1625969660883016,
+     "single_speaker_der_floor": 0.1514805248768785,
+     "speakers": 4
+    },
+    "IN1001": {
+     "overlap_share_of_speech": 0.20247058130940226,
+     "single_speaker_der_floor": 0.1793736295294311,
+     "speakers": 3
+    },
+    "IN1002": {
+     "overlap_share_of_speech": 0.15238220699951674,
+     "single_speaker_der_floor": 0.14476278461902456,
+     "speakers": 4
+    },
+    "IN1005": {
+     "overlap_share_of_speech": 0.10117817240526106,
+     "single_speaker_der_floor": 0.1012706297725596,
+     "speakers": 4
+    },
+    "IN1007": {
+     "overlap_share_of_speech": 0.2323659622773316,
+     "single_speaker_der_floor": 0.20443161877185712,
+     "speakers": 4
+    },
+    "IN1008": {
+     "overlap_share_of_speech": 0.10016755868620904,
+     "single_speaker_der_floor": 0.0956290182577864,
+     "speakers": 4
+    },
+    "IN1009": {
+     "overlap_share_of_speech": 0.13911361071330447,
+     "single_speaker_der_floor": 0.129488206203612,
+     "speakers": 4
+    },
+    "IN1012": {
+     "overlap_share_of_speech": 0.29205344821783114,
+     "single_speaker_der_floor": 0.24668995907770108,
+     "speakers": 4
+    },
+    "IN1013": {
+     "overlap_share_of_speech": 0.2762808130119945,
+     "single_speaker_der_floor": 0.23816876419256927,
+     "speakers": 4
+    },
+    "IN1014": {
+     "overlap_share_of_speech": 0.1369961698704477,
+     "single_speaker_der_floor": 0.12902483660130692,
+     "speakers": 4
+    },
+    "IN1016": {
+     "overlap_share_of_speech": 0.18806101785393145,
+     "single_speaker_der_floor": 0.1733038489581341,
+     "speakers": 4
+    },
+    "EN2001a": {
+     "overlap_share_of_speech": 0.08388241200917415,
+     "single_speaker_der_floor": 0.08016682773002376,
+     "speakers": 5
+    },
+    "EN2001b": {
+     "overlap_share_of_speech": 0.07831748414507447,
+     "single_speaker_der_floor": 0.07562506365210404,
+     "speakers": 4
+    },
+    "EN2001d": {
+     "overlap_share_of_speech": 0.10317750247383504,
+     "single_speaker_der_floor": 0.09807139269822752,
+     "speakers": 5
+    },
+    "EN2001e": {
+     "overlap_share_of_speech": 0.11762254929561526,
+     "single_speaker_der_floor": 0.1122097280922967,
+     "speakers": 5
+    },
+    "EN2003a": {
+     "overlap_share_of_speech": 0.08754611136576866,
+     "single_speaker_der_floor": 0.08486104521960501,
+     "speakers": 3
+    },
+    "EN2004a": {
+     "overlap_share_of_speech": 0.17755176429223365,
+     "single_speaker_der_floor": 0.16610133930132454,
+     "speakers": 4
+    },
+    "EN2005a": {
+     "overlap_share_of_speech": 0.09584067318491941,
+     "single_speaker_der_floor": 0.09103289449824033,
+     "speakers": 4
+    },
+    "EN2006a": {
+     "overlap_share_of_speech": 0.18497567914357554,
+     "single_speaker_der_floor": 0.1675138024242436,
+     "speakers": 4
+    },
+    "EN2006b": {
+     "overlap_share_of_speech": 0.23454876564050645,
+     "single_speaker_der_floor": 0.20511850885004276,
+     "speakers": 4
+    },
+    "EN2009b": {
+     "overlap_share_of_speech": 0.2053199157632904,
+     "single_speaker_der_floor": 0.18117535413387753,
+     "speakers": 3
+    },
+    "EN2009c": {
+     "overlap_share_of_speech": 0.14198806792106333,
+     "single_speaker_der_floor": 0.12764908032834574,
+     "speakers": 3
+    },
+    "EN2009d": {
+     "overlap_share_of_speech": 0.17496820092702428,
+     "single_speaker_der_floor": 0.15977879095817993,
+     "speakers": 4
+    }
+   }
+  },
+  "dev": {
+   "meetings": 18,
+   "hours": 9.667173732777778,
+   "speech_hours": 7.58684166666667,
+   "overlap_share_of_speech": 0.14130953335508153,
+   "overlap_share_min": 0.040285805185852945,
+   "overlap_share_max": 0.25461053742865514,
+   "floor": {
+    "strict": {
+     "der": 0.13454391513199776,
+     "ci95": [
+      0.11692052338764393,
+      0.1494352771671411
+     ],
+     "scored_share_of_speaker_time": 1.0
+    },
+    "collar_0.25": {
+     "der": 0.08244823111721754,
+     "ci95": [
+      0.06699085511918179,
+      0.0980225861049432
+     ],
+     "scored_share_of_speaker_time": 0.7532258583263451
+    },
+    "collar_0.25_no_overlap": {
+     "der": 2.845557868293135e-17,
+     "ci95": [
+      0.0,
+      5.997181880274368e-17
+     ],
+     "scored_share_of_speaker_time": 0.6329862600291427
+    }
+   },
+   "per_meeting": {
+    "IS1008a": {
+     "overlap_share_of_speech": 0.040285805185852945,
+     "single_speaker_der_floor": 0.03872570882446642,
+     "speakers": 4
+    },
+    "IS1008b": {
+     "overlap_share_of_speech": 0.04759567485201954,
+     "single_speaker_der_floor": 0.04775723753052021,
+     "speakers": 4
+    },
+    "IS1008c": {
+     "overlap_share_of_speech": 0.08411575412377914,
+     "single_speaker_der_floor": 0.0802532616212608,
+     "speakers": 4
+    },
+    "IS1008d": {
+     "overlap_share_of_speech": 0.1086532581929962,
+     "single_speaker_der_floor": 0.10618560508142842,
+     "speakers": 4
+    },
+    "ES2011a": {
+     "overlap_share_of_speech": 0.13986434274920523,
+     "single_speaker_der_floor": 0.1310802745449115,
+     "speakers": 4
+    },
+    "ES2011b": {
+     "overlap_share_of_speech": 0.12656132312327298,
+     "single_speaker_der_floor": 0.12612186409417725,
+     "speakers": 4
+    },
+    "ES2011c": {
+     "overlap_share_of_speech": 0.14128265534264695,
+     "single_speaker_der_floor": 0.14490094436460665,
+     "speakers": 4
+    },
+    "ES2011d": {
+     "overlap_share_of_speech": 0.1264084136722176,
+     "single_speaker_der_floor": 0.12368822040354926,
+     "speakers": 4
+    },
+    "TS3004a": {
+     "overlap_share_of_speech": 0.12852689633122827,
+     "single_speaker_der_floor": 0.1287604456824513,
+     "speakers": 4
+    },
+    "TS3004b": {
+     "overlap_share_of_speech": 0.12678888610336292,
+     "single_speaker_der_floor": 0.12347231702869789,
+     "speakers": 4
+    },
+    "TS3004c": {
+     "overlap_share_of_speech": 0.1515373541719331,
+     "single_speaker_der_floor": 0.13845175859738934,
+     "speakers": 4
+    },
+    "TS3004d": {
+     "overlap_share_of_speech": 0.1666657344691236,
+     "single_speaker_der_floor": 0.1529839256020204,
+     "speakers": 4
+    },
+    "IB4001": {
+     "overlap_share_of_speech": 0.1671424183168132,
+     "single_speaker_der_floor": 0.153975850156879,
+     "speakers": 4
+    },
+    "IB4002": {
+     "overlap_share_of_speech": 0.25461053742865514,
+     "single_speaker_der_floor": 0.22282974481914186,
+     "speakers": 4
+    },
+    "IB4003": {
+     "overlap_share_of_speech": 0.1271763449744881,
+     "single_speaker_der_floor": 0.11966199524828412,
+     "speakers": 4
+    },
+    "IB4004": {
+     "overlap_share_of_speech": 0.18404230669628976,
+     "single_speaker_der_floor": 0.162613657979837,
+     "speakers": 4
+    },
+    "IB4010": {
+     "overlap_share_of_speech": 0.178200639482338,
+     "single_speaker_der_floor": 0.16704992234723204,
+     "speakers": 4
+    },
+    "IB4011": {
+     "overlap_share_of_speech": 0.13889710959849955,
+     "single_speaker_der_floor": 0.13420288440420655,
+     "speakers": 4
+    }
+   }
+  },
+  "test": {
+   "meetings": 16,
+   "hours": 9.062184826111112,
+   "speech_hours": 7.290247222222223,
+   "overlap_share_of_speech": 0.1458209960110331,
+   "overlap_share_min": 0.04275332321420494,
+   "overlap_share_max": 0.30021984631498133,
+   "floor": {
+    "strict": {
+     "der": 0.1455051461350234,
+     "ci95": [
+      0.10361728964832387,
+      0.18465182857501097
+     ],
+     "scored_share_of_speaker_time": 1.0
+    },
+    "collar_0.25": {
+     "der": 0.0954550833115944,
+     "ci95": [
+      0.05438300139038599,
+      0.13670645336288692
+     ],
+     "scored_share_of_speaker_time": 0.7693293764743306
+    },
+    "collar_0.25_no_overlap": {
+     "der": 2.338139160922519e-17,
+     "ci95": [
+      0.0,
+      5.804311786834059e-17
+     ],
+     "scored_share_of_speaker_time": 0.6332344248816919
+    }
+   },
+   "per_meeting": {
+    "IS1009a": {
+     "overlap_share_of_speech": 0.13572042584143384,
+     "single_speaker_der_floor": 0.13073717488144873,
+     "speakers": 4
+    },
+    "IS1009b": {
+     "overlap_share_of_speech": 0.10092971197489262,
+     "single_speaker_der_floor": 0.10338028311068753,
+     "speakers": 4
+    },
+    "IS1009c": {
+     "overlap_share_of_speech": 0.049860611181710666,
+     "single_speaker_der_floor": 0.05141216194894069,
+     "speakers": 4
+    },
+    "IS1009d": {
+     "overlap_share_of_speech": 0.10481838973524078,
+     "single_speaker_der_floor": 0.10973196825031638,
+     "speakers": 4
+    },
+    "ES2004a": {
+     "overlap_share_of_speech": 0.1578987476820688,
+     "single_speaker_der_floor": 0.14737446260138842,
+     "speakers": 4
+    },
+    "ES2004b": {
+     "overlap_share_of_speech": 0.10086336578609058,
+     "single_speaker_der_floor": 0.09800049259980777,
+     "speakers": 4
+    },
+    "ES2004c": {
+     "overlap_share_of_speech": 0.10682558925235414,
+     "single_speaker_der_floor": 0.10325377483325571,
+     "speakers": 4
+    },
+    "ES2004d": {
+     "overlap_share_of_speech": 0.15085459643734023,
+     "single_speaker_der_floor": 0.14342949117238252,
+     "speakers": 4
+    },
+    "TS3003a": {
+     "overlap_share_of_speech": 0.045758102443512715,
+     "single_speaker_der_floor": 0.0466527090619161,
+     "speakers": 4
+    },
+    "TS3003b": {
+     "overlap_share_of_speech": 0.04275332321420494,
+     "single_speaker_der_floor": 0.04461411700082502,
+     "speakers": 4
+    },
+    "TS3003c": {
+     "overlap_share_of_speech": 0.04981767928203976,
+     "single_speaker_der_floor": 0.04882143328494156,
+     "speakers": 4
+    },
+    "TS3003d": {
+     "overlap_share_of_speech": 0.10722127808799373,
+     "single_speaker_der_floor": 0.10471226948230768,
+     "speakers": 4
+    },
+    "EN2002a": {
+     "overlap_share_of_speech": 0.2741991661829123,
+     "single_speaker_der_floor": 0.25110462956376056,
+     "speakers": 4
+    },
+    "EN2002b": {
+     "overlap_share_of_speech": 0.2639843448467316,
+     "single_speaker_der_floor": 0.24009488329971562,
+     "speakers": 4
+    },
+    "EN2002c": {
+     "overlap_share_of_speech": 0.24202569742756994,
+     "single_speaker_der_floor": 0.2209298847962099,
+     "speakers": 3
+    },
+    "EN2002d": {
+     "overlap_share_of_speech": 0.30021984631498133,
+     "single_speaker_der_floor": 0.27926035823595136,
+     "speakers": 4
+    }
+   }
+  }
+ },
+ "summaries": {
+  "test": {
+   "meetings": 12,
+   "budget_words": 150,
+   "mean_reference_words": 166.58333333333334,
+   "systems": {
+    "lead": {
+     "rouge1": 0.22197950821521042,
+     "rouge2": 0.027205232060543826,
+     "rougeL": 0.1275033104786796,
+     "rouge1_ci95": [
+      0.19342151027726454,
+      0.2473010669829194
+     ],
+     "rouge2_ci95": [
+      0.021085396740001067,
+      0.03296127252035289
+     ],
+     "rougeL_ci95": [
+      0.11392129876207313,
+      0.14064924713688384
+     ]
+    },
+    "random": {
+     "rouge1": 0.24464809737402812,
+     "rouge2": 0.027404198418439763,
+     "rougeL": 0.12736150496682794,
+     "rouge1_ci95": [
+      0.22043299082783538,
+      0.27275598890655406
+     ],
+     "rouge2_ci95": [
+      0.02062468325607878,
+      0.03437586508445937
+     ],
+     "rougeL_ci95": [
+      0.12007379715074813,
+      0.13563544143613274
+     ]
+    },
+    "extractive": {
+     "rouge1": 0.2721300346936706,
+     "rouge2": 0.03182299454766705,
+     "rougeL": 0.1403024467560251,
+     "rouge1_ci95": [
+      0.24844202319614858,
+      0.29761871262983125
+     ],
+     "rouge2_ci95": [
+      0.022833820291266613,
+      0.041843153200371526
+     ],
+     "rougeL_ci95": [
+      0.13096412948646521,
+      0.14968150447591028
+     ]
+    },
+    "oracle_linked": {
+     "rouge1": 0.2484079049145238,
+     "rouge2": 0.03223764450762945,
+     "rougeL": 0.13760570608454534,
+     "rouge1_ci95": [
+      0.21594714449610472,
+      0.2766212007497003
+     ],
+     "rouge2_ci95": [
+      0.022683344631151073,
+      0.04458864109313634
+     ],
+     "rougeL_ci95": [
+      0.12054076574539824,
+      0.15329148237814522
+     ]
+    }
+   }
+  },
+  "all": {
+   "meetings": 142,
+   "budget_words": 150,
+   "mean_reference_words": 161.50704225352112,
+   "systems": {
+    "lead": {
+     "rouge1": 0.21426177228234713,
+     "rouge2": 0.027591880376300445,
+     "rougeL": 0.12186291677555192,
+     "rouge1_ci95": [
+      0.2055684842943795,
+      0.22303993361223712
+     ],
+     "rouge2_ci95": [
+      0.024476872054186204,
+      0.030703150549577236
+     ],
+     "rougeL_ci95": [
+      0.11729334939949167,
+      0.12663520166737371
+     ]
+    },
+    "random": {
+     "rouge1": 0.23720861403407423,
+     "rouge2": 0.028840878798460916,
+     "rougeL": 0.12958658575540982,
+     "rouge1_ci95": [
+      0.23011585763145997,
+      0.24382900981121194
+     ],
+     "rouge2_ci95": [
+      0.025893528435101527,
+      0.03167729049799591
+     ],
+     "rougeL_ci95": [
+      0.12602736003745924,
+      0.13319467233789478
+     ]
+    },
+    "extractive": {
+     "rouge1": 0.25248402298914796,
+     "rouge2": 0.031210155201598228,
+     "rougeL": 0.13185421496548974,
+     "rouge1_ci95": [
+      0.24442675791275162,
+      0.26002982353723086
+     ],
+     "rouge2_ci95": [
+      0.02809702367351704,
+      0.03445251291056394
+     ],
+     "rougeL_ci95": [
+      0.12822459707858955,
+      0.13537256086216765
+     ]
+    },
+    "oracle_linked": {
+     "rouge1": 0.24111798211217716,
+     "rouge2": 0.035032190696167795,
+     "rougeL": 0.13493033990755704,
+     "rouge1_ci95": [
+      0.23022925625922078,
+      0.25185026004630645
+     ],
+     "rouge2_ci95": [
+      0.03129229691806393,
+      0.039435953457005346
+     ],
+     "rougeL_ci95": [
+      0.12908517385859714,
+      0.14109769792999494
+     ]
+    }
+   }
+  }
+ },
+ "cues": {
+  "test": {
+   "decision": {
+    "meetings": 11,
+    "utterances": 2278,
+    "gold": 103,
+    "predicted": 49,
+    "base_rate": 0.04521510096575944,
+    "precision": 0.10204081632653061,
+    "recall": 0.04854368932038835,
+    "f1": 0.06578947368421052
+   },
+   "action": {
+    "meetings": 9,
+    "utterances": 1762,
+    "gold": 24,
+    "predicted": 173,
+    "base_rate": 0.01362088535754824,
+    "precision": 0.03468208092485549,
+    "recall": 0.25,
+    "f1": 0.06091370558375634
+   }
+  },
+  "all": {
+   "decision": {
+    "meetings": 129,
+    "utterances": 31208,
+    "gold": 1140,
+    "predicted": 605,
+    "base_rate": 0.036529095103819534,
+    "precision": 0.11074380165289256,
+    "recall": 0.058771929824561406,
+    "f1": 0.07679083094555875
+   },
+   "action": {
+    "meetings": 101,
+    "utterances": 23809,
+    "gold": 274,
+    "predicted": 2348,
+    "base_rate": 0.011508253181569995,
+    "precision": 0.04045996592844974,
+    "recall": 0.3467153284671533,
+    "f1": 0.07246376811594203
+   }
+  }
+ }
+}

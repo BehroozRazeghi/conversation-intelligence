@@ -1,0 +1,52 @@
+{
+ "utterances": 146,
+ "chunk_ms": 100,
+ "lead_silence": 0.5,
+ "tail_silence": 2.0,
+ "threads": 2,
+ "mean_utterance_seconds": 5.139156678082192,
+ "designs": {
+  "streaming:zipformer-en-streaming": {
+   "first_word_p50": 0.7349045695002134,
+   "first_word_p90": 1.0258040320004511,
+   "final_p50": 1.4901346220006384,
+   "final_p90": 1.6745826519995894,
+   "wer": 0.1777434312210201,
+   "wer_ci95": [
+    0.15558343789209536,
+    0.20203951561504144
+   ],
+   "rtf": 0.1187292716099265,
+   "words_per_compute_second": 25.03383907038875,
+   "no_output": 0
+  },
+  "chunked:parakeet-tdt-0.6b-v2": {
+   "first_word_p50": 5.207791179500237,
+   "first_word_p90": 10.215780212000027,
+   "final_p50": 0.9227825140001662,
+   "final_p90": 1.2789326460004098,
+   "wer": 0.06831530139103555,
+   "wer_ci95": [
+    0.05464121132323897,
+    0.08346456692913386
+   ],
+   "rtf": 0.0683121293167688,
+   "words_per_compute_second": 42.774827277559936,
+   "no_output": 0
+  },
+  "chunked:moonshine-base": {
+   "first_word_p50": 5.027377350000098,
+   "first_word_p90": 9.813343790000363,
+   "final_p50": 0.7668333654992754,
+   "final_p90": 1.008502817000787,
+   "wer": 0.15301391035548687,
+   "wer_ci95": [
+    0.12981498331816804,
+    0.17691579943235572
+   ],
+   "rtf": 0.04384093398751601,
+   "words_per_compute_second": 62.86744234129754,
+   "no_output": 0
+  }
+ }
+}

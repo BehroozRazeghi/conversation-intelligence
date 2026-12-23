@@ -1,0 +1,15 @@
+Maya: Okay, let's get started. Three things today: the checkout redesign, the pricing page test, and the outage review from last week.
+Tom: On checkout, the new flow is done on web. Mobile still has the address form bug, so I would not ship both together.
+Priya: The numbers from the pilot look good. Completion went from sixty one percent to sixty eight percent on web.
+Maya: Then we ship web first. Let's go with web only on Thursday, and mobile follows when the address bug is fixed.
+Tom: Agreed. I'll fix the address form bug by Wednesday so we can test it before the release.
+Priya: For the pricing page, the test has only been running for five days. I don't think we can call it yet.
+Maya: How long do you need for a clear result?
+Priya: At the current traffic, another two weeks. I'll send the interim numbers on Friday.
+Maya: Fine. We keep the test running and decide after that. What about the outage?
+Tom: The root cause was an expired certificate on the payments gateway. Nobody got the renewal alert because it went to an old mailing list.
+Maya: Can you move the alerts to the on-call channel and write up the review by next week?
+Tom: Yes, I will do both. If anyone has logs from that night, send them to tom.berger@example.com.
+Priya: One open point. Do we know who owns the gateway contract now that Sam has left?
+Maya: Not sure. I need to find out and I will come back to you.
+Maya: Okay. So web checkout ships Thursday, pricing test continues, and Tom owns the outage review. Thanks, everyone.

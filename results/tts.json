@@ -1,0 +1,23 @@
+{
+ "texts": 12,
+ "mean_words": 166.58333333333334,
+ "asr": "parakeet-tdt-0.6b-v2",
+ "voices": {
+  "piper:piper-amy": {
+   "first_audio_p50": 0.29542260949983756,
+   "first_audio_max": 0.6425786789986887,
+   "rtf": 0.054319738844032295,
+   "audio_minutes": 12.280533333333333,
+   "sample_rate": 16000,
+   "round_trip_wer": 0.025310173697270472
+  },
+  "piper:piper-libritts-r": {
+   "first_audio_p50": 0.24842130499928317,
+   "first_audio_max": 0.6881791089999751,
+   "rtf": 0.07255056914985084,
+   "audio_minutes": 8.989218442932728,
+   "sample_rate": 22050,
+   "round_trip_wer": 0.031265508684863524
+  }
+ }
+}

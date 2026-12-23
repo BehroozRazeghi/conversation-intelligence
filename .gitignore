@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+*.whl
+*.tar.gz
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Stored meetings: audio, transcripts and records of real conversations
+meetings/
+recordings/
+uploads/
+
+# Audio and transcripts outside the examples folder
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.webm
+!examples/*.flac
+
+# Benchmark data, corpora and per-recording model outputs (AMI is CC BY 4.0: cite it, do not re-host it here)
+data/
+runs/
+amicorpus/
+ami_public_manual*/
+AMI-diarization-setup/
+DialogueAct-Tagger/
+*.zip
+*.rttm
+*.uem
+
+# Model weights and caches
+models/
+*.onnx
+*.onnx.json
+*.safetensors
+*.pt
+*.bin
+*.gguf
+*.tar.bz2
+
+# Local databases and logs
+*.sqlite
+*.db
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

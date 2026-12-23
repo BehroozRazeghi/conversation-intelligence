@@ -1,0 +1,62 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[api,test]'
+      - run: python -m pytest -q
+      - name: Quick start from the README (transcript input, no models)
+        run: |
+          convo process examples/product-sync.txt --extract rules | grep -q "## Action items"
+          convo process examples/product-sync.txt --extract rules -o /tmp/out
+          convo eval wer examples/product-sync.txt /tmp/out/transcript.srt
+  core-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . pytest
+      - name: Core install (NumPy is the only dependency); API tests are skipped
+        run: python -m pytest -q
+  speech:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[speech]'
+      - name: Download small models and run the audio pipeline on the example recording
+        run: |
+          convo models download whisper-tiny.en silero-vad pyannote-segmentation-3.0 titanet-small
+          convo process examples/product-sync.flac --asr-model whisper-tiny.en --extract rules | tee /tmp/minutes.md
+          grep -q "## Action items" /tmp/minutes.md
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t conversation-intelligence .
+      - name: Serve and process the example transcript
+        run: |
+          docker run -d --name ci -p 8000:8000 conversation-intelligence
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break || sleep 1; done
+          id=$(curl -sf -F file=@examples/product-sync.txt -F extract=rules http://127.0.0.1:8000/v1/meetings | python -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          sleep 3
+          curl -sf "http://127.0.0.1:8000/v1/meetings/$id/export?format=md" | grep -q "## Action items"
+          docker rm -f ci

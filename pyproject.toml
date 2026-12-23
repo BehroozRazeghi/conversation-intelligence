@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conversation-intelligence"
+version = "1.0.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+description = "Meeting and call audio to speaker-attributed transcripts and structured records: ASR, diarization, extraction with evidence, streaming, evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+speech = ["sherpa-onnx>=1.12,<3", "soundfile>=0.12", "soxr>=0.4"]
+tts = ["piper-tts>=1.3,<2"]
+llm = ["anthropic>=2.23", "openai>=1.40"]
+api = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.27,<1", "pydantic>=2.6,<3", "python-multipart>=0.0.9"]
+figures = ["matplotlib>=3.8,<4"]
+test = ["pytest>=8", "httpx>=0.27,<1"]
+all = ["conversation-intelligence[speech,llm,api]"]
+
+[project.scripts]
+convo = "conversation_intelligence.cli:main"
+
+[project.urls]
+Dataset = "https://groups.inf.ed.ac.uk/ami/corpus/"
+
+[tool.setuptools.package-data]
+conversation_intelligence = ["web/*.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
