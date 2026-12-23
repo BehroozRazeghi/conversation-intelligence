@@ -8,6 +8,10 @@
 The local pipeline is the classic three-stage design: a segmentation network finds speech and speaker changes
 in short windows, an embedding network turns each speaker's audio in a window into a vector, and clustering
 groups the vectors into speakers. The clustering threshold (or a known speaker count) is its main setting.
+
+The default threshold, 0.9, was chosen on the 18 AMI development meetings (strict DER 24.9% against 32.0% at 0.8,
+41.8% at 0.7). Lower values split one real speaker into many clusters on real recordings. When the number of
+participants is known, pass it: that removes the dependence on the threshold altogether.
 """
 from __future__ import annotations
 
@@ -19,6 +23,8 @@ import numpy as np
 from . import registry
 from .audio import RATE
 from .models import Segment
+
+DEFAULT_THRESHOLD = 0.9
 
 
 def merge(segments: list[Segment], gap: float = 0.0) -> list[Segment]:
@@ -44,7 +50,7 @@ def relabel(segments: list[Segment]) -> list[Segment]:
 
 
 class LocalDiarizer:
-    def __init__(self, embedding: str | None = None, num_speakers: int | None = None, threshold: float = 0.5,
+    def __init__(self, embedding: str | None = None, num_speakers: int | None = None, threshold: float = DEFAULT_THRESHOLD,
                  segmentation: str | None = None, threads: int | None = None, min_on: float = 0.25, min_off: float = 0.3):
         import sherpa_onnx
         self.embedding = embedding or os.environ.get('CONVO_EMBEDDING') or registry.DEFAULTS['embedding']
@@ -133,7 +139,7 @@ def channel_diarize(channels: list[np.ndarray], names: list[str] | None = None, 
 def make_diarizer(backend: str = 'local', **options):
     backend = backend or os.environ.get('CONVO_DIARIZER', 'local')
     if backend == 'local':
-        return LocalDiarizer(options.get('embedding'), options.get('num_speakers'), options.get('threshold', 0.5), threads=options.get('threads'))
+        return LocalDiarizer(options.get('embedding'), options.get('num_speakers'), options.get('threshold', DEFAULT_THRESHOLD), threads=options.get('threads'))
     if backend == 'pyannote':
         return PyannoteDiarizer(options.get('model'), options.get('num_speakers'))
     raise ValueError("Diarization backend must be 'local' or 'pyannote' (or use channel mode for one speaker per channel)")

@@ -1,0 +1,34 @@
+{
+ "baseline": "local:parakeet-tdt-0.6b-v2",
+ "recordings": 16,
+ "comparisons": {
+  "local:whisper-base.en": {
+   "difference": 0.0729260240092397,
+   "ci95": [
+    0.06192208071074848,
+    0.0818306567464997
+   ],
+   "recordings_better_than_baseline": 0
+  },
+  "deepgram:nova-3": {
+   "difference": -0.010581331591166282,
+   "ci95": [
+    -0.0168428417922383,
+    -0.004374755359075305
+   ],
+   "recordings_better_than_baseline": 12
+  }
+ },
+ "by_group": {
+  "EN2002 (unscripted)": {
+   "local:parakeet-tdt-0.6b-v2": 0.3329304751606132,
+   "local:whisper-base.en": 0.4245913109853063,
+   "deepgram:nova-3": 0.3131480185738821
+  },
+  "scenario meetings": {
+   "local:parakeet-tdt-0.6b-v2": 0.17658222017503455,
+   "local:whisper-base.en": 0.23865499769691387,
+   "deepgram:nova-3": 0.1713311837862736
+  }
+ }
+}

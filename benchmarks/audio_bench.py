@@ -60,7 +60,7 @@ def make_diarizer(spec: str, threads: int, speakers: int | None = None):
     from conversation_intelligence.diarize import make_diarizer as factory
     backend, _, rest = spec.partition(':')
     name, _, threshold = rest.partition('@')
-    return factory(backend, embedding=name or None, model=name or None, threshold=float(threshold or 0.5), num_speakers=speakers, threads=threads)
+    return factory(backend, embedding=name or None, model=name or None, threshold=float(threshold or 0.9), num_speakers=speakers, threads=threads)
 
 
 def stage_asr(args) -> None:
@@ -205,6 +205,7 @@ def stage_score(args) -> None:
                                 'false_alarm': sum(x['false_alarm'] for x in rows) / total, 'confusion': sum(x['confusion'] for x in rows) / total,
                                 'per_recording': {r: x['der'] for r, x in zip(recs, rows)}}
             entry['rtf'] = entry.pop('seconds') / (block['audio_minutes'] * 60)
+            entry['speakers_found_mean'] = sum(len({s.speaker for s in hyp[r]}) for r in recs) / len(recs)
             entry['speaker_count_error'] = sum(abs(len({s.speaker for s in hyp[r]}) - len({s.speaker for s in ref_segments[r]})) for r in recs) / len(recs)
             entry['speaker_count_exact'] = sum(len({s.speaker for s in hyp[r]}) == len({s.speaker for s in ref_segments[r]}) for r in recs) / len(recs)
             block['diarization'][source] = entry
@@ -212,7 +213,8 @@ def stage_score(args) -> None:
         # speaker-attributed error for both strategies, with reference and with system diarization
         spec = args.asr[0]
         ref_by_speaker = {r: by_speaker(refs[r].turns) for r in recs}
-        sources = ['reference'] + [slug(d) for d in args.diarizers]
+        # every diarization run that covers all recordings (e.g. also the "_oracle-n" runs with the true speaker count)
+        sources = ['reference'] + [d for d in diar_sources if all((args.runs / 'diar' / d / variant / f'{r}.json').exists() for r in recs)]
         attribution_rows: dict[str, list] = {}
         for source in sources:
             have_diar = source == 'reference' or all((args.runs / 'diar' / source / variant / f'{r}.json').exists() for r in recs)
@@ -263,7 +265,7 @@ def main(argv=None) -> int:
     p.add_argument('--runs', type=Path, default=Path('runs/audio'))
     p.add_argument('--variants', nargs='+', default=['serial', 'overlap'])
     p.add_argument('--asr', nargs='+', default=['local:parakeet-tdt-0.6b-v2'], help='first one is used for speaker attribution')
-    p.add_argument('--diarizers', nargs='+', default=['local:titanet-small@0.5'], help='the turns stage uses the first one')
+    p.add_argument('--diarizers', nargs='+', default=['local:titanet-small@0.9'], help='the turns stage uses the first one')
     p.add_argument('--oracle-speakers', action='store_true', help='also run each diarizer with the true number of speakers')
     p.add_argument('--threads', type=int, default=2)
     p.add_argument('--out', type=Path, default=Path('results/audio_benchmark.json'))

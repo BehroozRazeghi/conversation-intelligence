@@ -78,7 +78,8 @@ def main(argv=None) -> int:
                'output_tokens': record.usage.get('output_tokens', 0), 'summary_words': len(record.summary.split()),
                'owners_named': sum(a.owner is not None for a in record.action_items), 'due_named': sum(a.due is not None for a in record.action_items)}
         if args.judge and judge_client is not None:
-            jcache = args.runs / label / f'{m.meeting}.judge.json'
+            judge_name = getattr(judge_client, 'model', 'judge').replace('/', '_')
+            jcache = args.runs / label / f'{m.meeting}.judge-{judge_name}.json'      # one cache per judge model
             if jcache.exists():
                 verdict = json.loads(jcache.read_text())
             else:

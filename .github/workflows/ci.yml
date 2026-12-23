@@ -44,7 +44,7 @@ jobs:
       - name: Download small models and run the audio pipeline on the example recording
         run: |
           convo models download whisper-tiny.en silero-vad pyannote-segmentation-3.0 titanet-small
-          convo process examples/product-sync.flac --asr-model whisper-tiny.en --extract rules | tee /tmp/minutes.md
+          convo process examples/product-sync.flac --speakers 3 --asr-model whisper-tiny.en --extract rules | tee /tmp/minutes.md
           grep -q "## Action items" /tmp/minutes.md
   docker:
     runs-on: ubuntu-latest

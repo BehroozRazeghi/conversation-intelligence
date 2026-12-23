@@ -17,7 +17,7 @@ class Options:
     diarizer: str = 'local'               # local | pyannote | channels | asr (speaker labels from the ASR service) | none
     embedding: str | None = None
     speakers: int | None = None           # known number of speakers; None = estimate
-    threshold: float = 0.5                # clustering threshold of the local diarizer; higher = fewer speakers
+    threshold: float = 0.9                # clustering threshold of the local diarizer; higher = fewer speakers
     mode: str = 'words'                   # words | turns (see attribute.py)
     extract: str = 'auto'                 # auto | rules | anthropic | openai | none
     llm_model: str | None = None

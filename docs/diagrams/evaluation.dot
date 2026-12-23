@@ -2,41 +2,45 @@
 // Render with: dot -Tpng evaluation.dot
 digraph evaluation {
   graph [bgcolor="white", pad=.3, nodesep=.25, ranksep=.32, fontname="DejaVu Sans", fontsize=20, fontcolor="#191919", labelloc=t, labeljust=l, newrank=true,
-         label=<<b>What is measured, and on which data</b><br align="left"/><font point-size="12" color="#5c5c5c">Three kinds of evidence, kept apart. Solid: measured for this release, numbers in results/. Dashed: scripts are included, results depend on downloads or accounts.</font><br align="left"/> >];
-  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#1b2a41", width=3.9, height=.62, fixedsize=true, penwidth=1.1];
+         label=<<b>What is measured, and on which data</b><br align="left"/><font point-size="12" color="#5c5c5c">Four kinds of evidence, kept apart; all numbers are in results/. Not yet measured: pyannote Community-1, records from recognized transcripts, a judge from another model family.</font><br align="left"/> >];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#1b2a41", width=3.5, height=.62, fixedsize=true, penwidth=1.1];
   edge [style=invis];
 
   subgraph cluster_a {
-    label="Real AMI annotations (no audio, no model)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#257de0"; margin=14;
-    a1 [label="Overlapping speech per meeting\n170 meetings, 81 hours of speech", fillcolor="#e8eef9", color="#257de0"];
-    a2 [label="DER floor of a one-speaker-at-a-time\nsystem under three scoring rules", fillcolor="#e8eef9", color="#257de0"];
-    a3 [label="Summaries without a model: ROUGE\nagainst 142 human abstracts", fillcolor="#e8eef9", color="#257de0"];
-    a4 [label="Cue-phrase decisions and action items:\nprecision and recall vs annotator links", fillcolor="#e8eef9", color="#257de0"];
-    a5 [label="Metric check: WER, cpWER, DER, ROUGE vs\njiwer, meeteval, pyannote.metrics, rouge-score", fillcolor="#e8eef9", color="#257de0"];
-    a1 -> a2 -> a3 -> a4 -> a5;
+    label="AMI annotations (no audio, no model)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#9a9a9a"; margin=14;
+    a1 [label="Overlapping speech per meeting\n170 meetings, 81 hours of speech", fillcolor="#f6f7f9", color="#9a9a9a"];
+    a2 [label="DER floor of a one-speaker-at-a-time\nsystem under three scoring rules", fillcolor="#f6f7f9", color="#9a9a9a"];
+    a3 [label="Summaries without a model:\nROUGE against 142 human abstracts", fillcolor="#f6f7f9", color="#9a9a9a"];
+    a4 [label="Metric check: WER, cpWER, DER,\nROUGE against four reference tools", fillcolor="#f6f7f9", color="#9a9a9a"];
+    a1 -> a2 -> a3 -> a4;
   }
   subgraph cluster_b {
-    label="AMI re-voiced (controlled synthetic audio)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#f47230"; margin=14;
-    b1 [label="Recognition: WER and speed, four models,\nwith and without overlapping speech", fillcolor="#fff4e8", color="#f47230"];
-    b2 [label="Diarization: DER by component;\nthreshold chosen on separate recordings", fillcolor="#fff4e8", color="#f47230"];
-    b3 [label="Speaker attribution: cpWER for the\nword-level and per-turn strategies", fillcolor="#fff4e8", color="#f47230"];
-    b4 [label="Live transcription: time to first word,\nfinal latency, WER, two designs", fillcolor="#fff4e8", color="#f47230"];
-    b5 [label="Speech synthesis: time to first audio,\nround-trip intelligibility", fillcolor="#fff4e8", color="#f47230"];
-    b1 -> b2 -> b3 -> b4 -> b5;
+    label="Real AMI recordings (16 test, 18 dev meetings)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#257de0"; margin=14;
+    b1 [label="Recognition: Parakeet, Whisper base,\nDeepgram Nova-3; paired intervals", fillcolor="#e8eef9", color="#257de0"];
+    b2 [label="Diarization: threshold chosen on dev,\nall values reported on test", fillcolor="#e8eef9", color="#257de0"];
+    b3 [label="Speaker attribution (cpWER):\nword-level and per-turn", fillcolor="#e8eef9", color="#257de0"];
+    b4 [label="Number of speakers given\nversus estimated", fillcolor="#e8eef9", color="#257de0"];
+    b1 -> b2 -> b3 -> b4;
   }
   subgraph cluster_c {
-    label="To run on your machine (not in this release)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded,dashed"; color="#7d8797"; margin=14;
-    c1 [label="AMI headset recordings: the same\nrecognition, diarization, attribution run", fillcolor="#f6f7f9", color="#7d8797", style="rounded,filled,dashed"];
-    c2 [label="Hosted and larger systems:\nDeepgram Nova-3, pyannote Community-1", fillcolor="#f6f7f9", color="#7d8797", style="rounded,filled,dashed"];
-    c3 [label="LLM extraction: ROUGE, items dropped\nby the quote check, cost", fillcolor="#f6f7f9", color="#7d8797", style="rounded,filled,dashed"];
-    c4 [label="LLM judge: faithfulness, coverage,\nitem precision and recall", fillcolor="#f6f7f9", color="#7d8797", style="rounded,filled,dashed"];
-    c5 [label="Judge calibration on summaries\nof known quality", fillcolor="#f6f7f9", color="#7d8797", style="rounded,filled,dashed"];
-    c1 -> c2 -> c3 -> c4 -> c5;
+    label="Records from Claude (12 test meetings)\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#7c5cd6"; margin=14;
+    c1 [label="ROUGE against the human summary,\npaired with the rule-based extractor", fillcolor="#f0ecfb", color="#7c5cd6"];
+    c2 [label="Quote check: items kept / dropped;\nowners and due dates", fillcolor="#f0ecfb", color="#7c5cd6"];
+    c3 [label="Items against the annotators' lists:\nprecision and recall", fillcolor="#f0ecfb", color="#7c5cd6"];
+    c4 [label="Judge calibration on summaries\nof known quality", fillcolor="#f0ecfb", color="#7c5cd6"];
+    c1 -> c2 -> c3 -> c4;
   }
-  {rank=same; a1; b1; c1}
-  {rank=same; a2; b2; c2}
-  {rank=same; a3; b3; c3}
-  {rank=same; a4; b4; c4}
-  {rank=same; a5; b5; c5}
-  a1 -> b1 -> c1;
+  subgraph cluster_d {
+    label="Controlled synthetic audio\l"; labeljust=l; fontsize=12.5; fontcolor="#1b2a41"; style="rounded"; color="#f47230"; margin=14;
+    d1 [label="Same words with and without\noverlap: its cost in isolation", fillcolor="#fff4e8", color="#f47230"];
+    d2 [label="Four local recognizers:\naccuracy and speed", fillcolor="#fff4e8", color="#f47230"];
+    d3 [label="Live transcription: time to\nfirst word, final latency, WER", fillcolor="#fff4e8", color="#f47230"];
+    d4 [label="Speech synthesis: time to first\naudio, round-trip intelligibility", fillcolor="#fff4e8", color="#f47230"];
+    d1 -> d2 -> d3 -> d4;
+  }
+  {rank=same; a1; b1; c1; d1}
+  {rank=same; a2; b2; c2; d2}
+  {rank=same; a3; b3; c3; d3}
+  {rank=same; a4; b4; c4; d4}
+  a1 -> b1 -> c1 -> d1;
 }

@@ -31,7 +31,8 @@ the same interface, so a deployment can trade accuracy, cost, speed and privacy 
 3. **Diarize.** The local pipeline is the standard three stages: a segmentation network labels up to three
    simultaneous speakers in sliding windows, an embedding network turns each local speaker into a vector, and
    agglomerative clustering groups the vectors into meeting-level speakers. The number of speakers is estimated
-   from a distance threshold unless it is given.
+   from a distance threshold unless it is given. The default threshold (0.9) was chosen on the AMI development
+   meetings; see [evaluation.md](evaluation.md#diarization-with-the-threshold-chosen-on-development-meetings).
 4. **Attribute.** Two strategies, selectable per request:
    - *words*: one recognition pass over the whole recording; each timed word goes to the speaker whose segments
      overlap it most. Words in a gap go to the nearest speaker within two seconds.

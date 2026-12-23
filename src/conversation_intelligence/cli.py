@@ -29,7 +29,7 @@ def _add_speech_options(p) -> None:
                    help='channels = one speaker per audio channel; asr = speaker labels from the ASR service (Deepgram)')
     p.add_argument('--embedding', help='speaker-embedding model of the local diarizer')
     p.add_argument('--speakers', type=int, help='number of speakers if known (default: estimate)')
-    p.add_argument('--threshold', type=float, default=0.5, help='clustering threshold when the speaker count is estimated; higher = fewer speakers')
+    p.add_argument('--threshold', type=float, default=0.9, help='clustering threshold when the speaker count is estimated (default: 0.9, chosen on AMI development meetings); higher = fewer speakers')
     p.add_argument('--mode', choices=['words', 'turns'], default='words', help='speaker attribution strategy')
     p.add_argument('--threads', type=int)
 
@@ -72,10 +72,18 @@ def _timing_line(timings: dict) -> str:
     return f'{audio / 60:.1f} min of audio; ' + ', '.join(parts) + speed
 
 
+def _speaker_note(args, transcript: Transcript) -> None:
+    """The estimated speaker count is the least reliable number in the output; say it, and how to fix it."""
+    if args.diarizer in ('local', 'pyannote') and not args.speakers:
+        n = len(transcript.speakers())
+        print(f'{n} speaker{"s" if n != 1 else ""} found (estimated; pass --speakers N if you know the number)', file=sys.stderr)
+
+
 def cmd_transcribe(args) -> int:
     from . import pipeline
     result = pipeline.transcribe(args.audio, _options(args))
     print(_timing_line(result.timings), file=sys.stderr)
+    _speaker_note(args, result.transcript)
     _emit(_render(result.transcript, None, args.format, Path(args.audio).stem), args.out)
     return 0
 
@@ -88,6 +96,7 @@ def cmd_process(args) -> int:
         result = pipeline.process(path, options)
         transcript, record = result.transcript, result.record
         print(_timing_line(result.timings), file=sys.stderr)
+        _speaker_note(args, transcript)
     else:
         transcript = formats.load_transcript(path)
         record, _ = pipeline.analyze(transcript, options)

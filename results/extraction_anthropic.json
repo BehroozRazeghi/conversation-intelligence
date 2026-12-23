@@ -1,0 +1,171 @@
+{
+ "backend": "anthropic",
+ "model": "claude-haiku-5-5",
+ "meetings": 12,
+ "rouge1": 0.36056955077058833,
+ "rouge2": 0.07504172491524264,
+ "rougeL": 0.19151713494737246,
+ "summary_words": 133.75,
+ "items_per_meeting": {
+  "decisions": 3.25,
+  "action_items": 2.0833333333333335,
+  "open_questions": 3.0
+ },
+ "items_kept": 100,
+ "items_dropped_unverifiable": 0,
+ "action_items_with_owner": 0.6,
+ "action_items_with_due": 0.4,
+ "seconds_per_meeting": 7.354423791742495,
+ "input_tokens": 258901,
+ "output_tokens": 18096,
+ "per_meeting": {
+  "ES2004a": {
+   "rouge1": 0.41481481481481486,
+   "rouge2": 0.06716417910447761,
+   "rougeL": 0.20740740740740743,
+   "faithfulness": 4,
+   "coverage": 3
+  },
+  "ES2004b": {
+   "rouge1": 0.3682719546742209,
+   "rouge2": 0.06267806267806268,
+   "rougeL": 0.19263456090651557,
+   "faithfulness": 3,
+   "coverage": 3
+  },
+  "ES2004c": {
+   "rouge1": 0.3181818181818182,
+   "rouge2": 0.006535947712418302,
+   "rougeL": 0.14935064935064934,
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "ES2004d": {
+   "rouge1": 0.24911032028469754,
+   "rouge2": 0.050179211469534045,
+   "rougeL": 0.1565836298932384,
+   "faithfulness": 3,
+   "coverage": 3
+  },
+  "IS1009a": {
+   "rouge1": 0.3803680981595092,
+   "rouge2": 0.10493827160493827,
+   "rougeL": 0.2392638036809816,
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "IS1009b": {
+   "rouge1": 0.35734870317002887,
+   "rouge2": 0.06376811594202898,
+   "rougeL": 0.1671469740634006,
+   "faithfulness": 4,
+   "coverage": 4
+  },
+  "IS1009c": {
+   "rouge1": 0.33125,
+   "rouge2": 0.0440251572327044,
+   "rougeL": 0.15000000000000002,
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "IS1009d": {
+   "rouge1": 0.38390092879256965,
+   "rouge2": 0.11838006230529595,
+   "rougeL": 0.21052631578947367,
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "TS3003a": {
+   "rouge1": 0.31884057971014496,
+   "rouge2": 0.08029197080291971,
+   "rougeL": 0.21014492753623187,
+   "faithfulness": 5,
+   "coverage": 4
+  },
+  "TS3003b": {
+   "rouge1": 0.4203389830508475,
+   "rouge2": 0.14334470989761092,
+   "rougeL": 0.21694915254237288,
+   "faithfulness": 3,
+   "coverage": 4
+  },
+  "TS3003c": {
+   "rouge1": 0.37600000000000006,
+   "rouge2": 0.08064516129032259,
+   "rougeL": 0.19999999999999998,
+   "faithfulness": 4,
+   "coverage": 4
+  },
+  "TS3003d": {
+   "rouge1": 0.4084084084084084,
+   "rouge2": 0.07854984894259819,
+   "rougeL": 0.1981981981981982,
+   "faithfulness": 4,
+   "coverage": 3
+  }
+ },
+ "judge": {
+  "model": "claude-haiku-5-5",
+  "faithfulness": 4.166666666666667,
+  "coverage": 3.6666666666666665,
+  "summaries_with_unsupported_claims": 0.5833333333333334,
+  "action_items": {
+   "precision": 0.44,
+   "recall": 0.45
+  },
+  "decisions": {
+   "precision": 0.6153846153846154,
+   "recall": 0.3387096774193548
+  }
+ },
+ "calibration": {
+  "checks": {
+   "faithfulness: reference > swapped": {
+    "correct": 1.0,
+    "ties": 0.0,
+    "n": 12
+   },
+   "faithfulness: reference > corrupted": {
+    "correct": 0.6666666666666666,
+    "ties": 0.25,
+    "n": 12
+   },
+   "coverage: reference > truncated": {
+    "correct": 0.9166666666666666,
+    "ties": 0.08333333333333333,
+    "n": 12
+   },
+   "coverage: reference > swapped": {
+    "correct": 0.9166666666666666,
+    "ties": 0.08333333333333333,
+    "n": 12
+   },
+   "faithfulness: truncated > swapped": {
+    "correct": 1.0,
+    "ties": 0.0,
+    "n": 12
+   }
+  },
+  "mean_scores": {
+   "reference": {
+    "faithfulness": 3.4166666666666665,
+    "coverage": 2.75
+   },
+   "truncated": {
+    "faithfulness": 4.833333333333333,
+    "coverage": 1.3333333333333333
+   },
+   "corrupted": {
+    "faithfulness": 2.5,
+    "coverage": 2.5
+   },
+   "swapped": {
+    "faithfulness": 1.0833333333333333,
+    "coverage": 1.1666666666666667
+   }
+  },
+  "cases": 12,
+  "input_tokens": 731419,
+  "output_tokens": 37820
+ }
+}

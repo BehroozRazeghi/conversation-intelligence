@@ -203,8 +203,8 @@ def diarization():
     if not data:
         return
     variants = data['variants']
-    rows = [('overlap', 'local_titanet-small_t0.5', 'TitaNet-S, threshold 0.5 (default)'),
-            ('overlap', 'local_titanet-small_t0.6', 'TitaNet-S, threshold 0.6 (best on development set)'),
+    rows = [('overlap', 'local_titanet-small_t0.5', 'TitaNet-S, threshold 0.5 (the 1.0 default)'),
+            ('overlap', 'local_titanet-small_t0.6', 'TitaNet-S, threshold 0.6 (best on 4 synthetic dev recordings)'),
             ('overlap', 'local_titanet-small_t0.6_oracle-n', 'TitaNet-S, number of speakers given'),
             ('overlap', 'local_wespeaker-resnet34_t0.6', 'WeSpeaker ResNet34, threshold 0.6'),
             ('serial', 'local_titanet-small_t0.5', 'TitaNet-S, threshold 0.5, audio without overlap')]
@@ -312,6 +312,204 @@ def latency():
     save(fig, 'latency')
 
 
+# ---------------------------------------------------------------- real AMI recordings
+
+SDI = {'substitutions': (INK2, 'Substitutions'), 'deletions': (ORANGE, 'Deletions'), 'insertions': (VIOLET, 'Insertions')}
+REAL_ASR = {'deepgram:nova-3': 'Deepgram Nova-3 (hosted)', 'local:parakeet-tdt-0.6b-v2': 'Parakeet TDT 0.6B v2 (local)',
+            'local:whisper-base.en': 'Whisper base.en (local)'}
+
+
+def ami_asr():
+    data, paired = load('ami_audio.json'), load('ami_asr_paired.json')
+    if not data:
+        return
+    block = data['variants']['headset']
+    specs = [s for s in REAL_ASR if s in block['asr']]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.8, 3.5), gridspec_kw={'width_ratios': [1.55, 1], 'wspace': 0.08})
+    for i, spec in enumerate(specs):
+        e, left = block['asr'][spec], 0.0
+        for part, (colour, _) in SDI.items():
+            share = e[part] / e['ref_words']
+            a.barh(i, share, left=left, height=0.5, color=colour, edgecolor='white', linewidth=1.5)
+            left += share
+        a.plot(e['ci95'], [i, i], color=INK, linewidth=1.2)
+        a.text(max(left, e['ci95'][1]) + 0.006, i, pct(e['wer']), va='center', fontsize=10, color=INK, fontweight='bold')
+    a.set_yticks(range(len(specs)), [REAL_ASR[s] for s in specs])
+    a.set_ylim(len(specs) - 0.45, -0.95)
+    a.set_xlim(0, 0.42)
+    a.xaxis.set_major_formatter(lambda x, _: pct(x, 0))
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c, _ in SDI.values()]
+    a.legend(handles, [n for _, n in SDI.values()], loc='upper right', ncol=3, frameon=False, fontsize=9.3, handlelength=1.1,
+             bbox_to_anchor=(1.0, 1.04), columnspacing=1.0)
+    a.set_title('A  Word error rate by error type')
+    clean(a)
+    speed = [block['asr'][s]['speed_x_realtime'] for s in specs]
+    b.barh(range(len(specs)), speed, height=0.5, color=[BLUE if s.startswith('deepgram') else GRAY for s in specs])
+    for i, v in enumerate(speed):
+        b.text(v * 1.08, i, f'{v:.0f}x', va='center', fontsize=10, color=INK)
+    b.set_xscale('log')
+    b.set_xlim(1, 2000)
+    b.set_xticks([1, 10, 100, 1000], ['1x', '10x', '100x', '1000x'])
+    b.set_yticks(range(len(specs)), [''] * len(specs))
+    b.set_ylim(len(specs) - 0.45, -0.95)
+    b.set_title('B  Speed (times real time, log scale)')
+    clean(b)
+    extra = ''
+    if paired:
+        c = paired['comparisons'].get('deepgram:nova-3')
+        if c:
+            extra = (f" Deepgram minus Parakeet: {100 * c['difference']:+.1f} points (95% paired interval {100 * c['ci95'][0]:+.1f} to "
+                     f"{100 * c['ci95'][1]:+.1f}), lower on {c['recordings_better_than_baseline']} of {paired['recordings']} meetings.")
+    x = left_title(fig, 'Real AMI meetings: recognition accuracy and speed', y=1.1)
+    note(fig, x, f"16 AMI test meetings, headset mix, {block['audio_minutes'] / 60:.1f} hours, {block['reference']['words']:,} reference words. Lines: 95% bootstrap interval over meetings."
+                 f"{extra}\nLocal models on an 8-thread Linux laptop CPU; Deepgram time is wall clock per request including upload. "
+                 "Sources: results/ami_audio.json, results/ami_asr_paired.json.", y=-0.08)
+    save(fig, 'ami_asr')
+
+
+def ami_diarization():
+    test, dev = load('ami_audio.json'), load('ami_dev_diarization.json')
+    if not test or not dev:
+        return
+    t, d = test['variants']['headset'], dev['variants']['headset']
+    key = lambda th: f'local_titanet-small_t{th}'          # noqa: E731
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.8, 4.0), gridspec_kw={'width_ratios': [1.3, 1], 'wspace': 0.3})
+    ths = [0.5, 0.7, 0.8, 0.9]
+    for block, colour, label, marker in ((d, GRAY, 'Development meetings (choose here)', 's'), (t, BLUE, 'Test meetings (report here)', 'o')):
+        xs = [th for th in ths if key(th) in block['diarization']]
+        ys = [block['diarization'][key(th)]['strict']['der'] for th in xs]
+        a.plot(xs, ys, color=colour, linewidth=2, marker=marker, markersize=8, markeredgecolor='white', markeredgewidth=1.5, label=label, zorder=3)
+        for xv, yv in zip(xs, ys):
+            if block is t:
+                a.text(xv - 0.012, yv - 0.012, pct(yv), fontsize=9.3, color=BLUE, ha='right', va='top', fontweight='bold')
+            else:
+                a.text(xv + 0.012, yv + 0.012, pct(yv), fontsize=9.3, color=INK2, ha='left', va='bottom')
+    oracle = t['diarization'].get(key(0.5) + '_oracle-n')
+    if oracle:
+        a.hlines(oracle['strict']['der'], 0.44, 0.8, color=AQUA, linewidth=1.5, linestyle=(0, (4, 3)), zorder=2)
+        a.text(0.49, oracle['strict']['der'] - 0.035, f"test, number of speakers given: {pct(oracle['strict']['der'])}", fontsize=9.3, color=INK2)
+    a.axhline(t['reference']['single_speaker_der_floor'], color=INK, linewidth=1, linestyle=(0, (1, 2)), zorder=2)
+    a.text(0.49, t['reference']['single_speaker_der_floor'] - 0.035, f"one-speaker-at-a-time floor {pct(t['reference']['single_speaker_der_floor'])}", fontsize=9, color=INK2)
+    a.annotate('new default', xy=(0.9, t['diarization'][key(0.9)]['strict']['der']), xytext=(0.9, 0.47), fontsize=9.3, color=INK, ha='center',
+               arrowprops=dict(arrowstyle='-', color=INK2, linewidth=0.8, shrinkB=6))
+    a.set_xticks(ths, ['0.5\n(old default)', '0.7', '0.8', '0.9'])
+    a.set_xlim(0.44, 0.97)
+    a.set_ylim(0, 0.7)
+    a.yaxis.set_major_formatter(lambda x, _: pct(x, 0))
+    a.set_xlabel('Clustering threshold (higher merges more)')
+    a.legend(loc='upper right', frameon=False, fontsize=9.3)
+    a.set_title('A  Strict DER')
+    clean(a, 'y')
+    xs = [th for th in ths if key(th) in t['diarization']]
+    found = [t['diarization'][key(th)]['speakers_found_mean'] for th in xs]
+    b.bar(range(len(xs)), found, width=0.55, color=BLUE)
+    for i, v in enumerate(found):
+        b.text(i, v * 1.08, f'{v:.1f}', ha='center', fontsize=10, color=INK)
+    b.axhline(4, color=INK, linewidth=1, linestyle=(0, (4, 3)))
+    b.text(len(xs) - 0.6, 4.3, 'true number:\n4 (3 in one meeting)', ha='left', va='bottom', fontsize=9, color=INK2)
+    b.set_xlim(-0.5, len(xs) + 0.6)
+    b.set_yscale('log')
+    b.set_ylim(1, 150)
+    b.set_yticks([1, 4, 10, 30, 100], ['1', '4', '10', '30', '100'])
+    b.set_xticks(range(len(xs)), [str(th) for th in xs])
+    b.set_xlabel('Clustering threshold', loc='left')
+    b.set_title('B  Speakers found per test meeting (mean, log scale)')
+    clean(b, 'y')
+    x = left_title(fig, 'Real AMI meetings: the diarizer splits people until the threshold is set on real speech', y=1.06)
+    note(fig, x, f"Local pipeline (pyannote segmentation 3.0, TitaNet-S embeddings, clustering), headset mix. Threshold chosen on {len(d['recordings'])} AMI development meetings; "
+                 f"the test curve is shown for every\nvalue tried, but only the development choice (0.9) is the result. Strict scoring: no collar, overlap counted. "
+                 "Sources: results/ami_dev_diarization.json, results/ami_audio.json.", y=-0.1)
+    save(fig, 'ami_diarization')
+
+
+def ami_attribution():
+    data = load('ami_audio.json')
+    if not data:
+        return
+    block = data['variants']['headset']
+    rows = [('words|reference', 'Reference speaker segments, word-level'),
+            ('turns|reference', 'Reference speaker segments, per-turn'),
+            ('words|local_titanet-small_t0.5_oracle-n', 'Diarizer, number of speakers given'),
+            ('words|local_titanet-small_t0.9', 'Diarizer, threshold 0.9 (new default)'),
+            ('words|local_titanet-small_t0.5', 'Diarizer, threshold 0.5 (old default)')]
+    rows = [r for r in rows if r[0] in block['attribution']]
+    top = 0.62
+    fig, ax = plt.subplots(figsize=(10.6, 0.6 * len(rows) + 1.4))
+    for i, (k, _) in enumerate(rows):
+        e = block['attribution'][k]
+        clipped = e['cpwer'] > top
+        ax.barh(i, min(e['cpwer'], top), height=0.5, color=GRAY if clipped else BLUE)
+        if not clipped:
+            ax.plot(e['ci95'], [i, i], color=INK, linewidth=1.2)
+        ax.plot([e['wer']] * 2, [i - 0.33, i + 0.33], color=INK, linewidth=2)
+        label = f"{pct(e['cpwer'])}" + ('  (bar cut: words spread over\ndozens of false speakers)' if clipped else '')
+        ax.text((top if clipped else e['ci95'][1]) + 0.008, i, label, va='center', fontsize=9.8, color=INK)
+    ax.set_yticks(range(len(rows)), [label for _, label in rows])
+    ax.set_ylim(len(rows) - 0.45, -0.6)
+    ax.set_xlim(0, top * 1.45)
+    ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
+    ax.xaxis.set_major_formatter(lambda x, _: pct(x, 0))
+    clean(ax)
+    x = left_title(fig, 'Real AMI meetings: who said what (cpWER), Parakeet recognizer', y=1.05)
+    note(fig, x, 'Bar: cpWER, which also counts words credited to the wrong speaker. Black tick: plain WER of the same words. Lines: 95% bootstrap interval over the 16 test meetings.\n'
+                 'Source: results/ami_audio.json.', y=-0.05)
+    save(fig, 'ami_attribution')
+
+
+def extraction():
+    llm, rules, ann = load('extraction_anthropic.json'), load('extraction_rules.json'), load('ami_annotations.json')
+    if not llm or not rules or not ann:
+        return
+    base = ann['summaries']['test']['systems']
+    systems = [('First 150 words', base['lead']), ('Annotator-linked utterances', base['oracle_linked']),
+               ('Rule-based extractor', rules), (f"Claude ({llm['model']})", llm)]
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.7), gridspec_kw={'width_ratios': [1.25, 1.1, 1], 'wspace': 0.55})
+    a = axes[0]
+    for i, (name, e) in enumerate(systems):
+        a.barh(i - 0.17, e['rouge1'], height=0.3, color=VIOLET if name.startswith('Claude') else GRAY)
+        a.barh(i + 0.17, e['rouge2'], height=0.3, color=VIOLET if name.startswith('Claude') else GRAY, alpha=0.5)
+        a.text(e['rouge1'] + 0.006, i - 0.17, f"{e['rouge1']:.3f}", va='center', fontsize=9, color=INK)
+        a.text(e['rouge2'] + 0.006, i + 0.17, f"{e['rouge2']:.3f}", va='center', fontsize=9, color=INK2)
+    a.set_yticks(range(len(systems)), [n for n, _ in systems], fontsize=9.6)
+    a.set_ylim(len(systems) - 0.5, -0.6)
+    a.set_xlim(0, 0.45)
+    a.set_title('A  ROUGE-1 (solid) and ROUGE-2 (light)')
+    clean(a)
+    b = axes[1]
+    cal = llm['calibration']['mean_scores']
+    names = [('swapped', 'Another meeting\'s summary'), ('corrupted', 'Human, one false sentence'), ('truncated', 'Human, first sentence only'),
+             ('reference', 'Human summary'), ('claude', 'Claude\'s summary')]
+    vals = {**cal, 'claude': {'faithfulness': llm['judge']['faithfulness'], 'coverage': llm['judge']['coverage']}}
+    for i, (k, _) in enumerate(names):
+        for dy, dim, colour in ((-0.17, 'faithfulness', BLUE), (0.17, 'coverage', AQUA)):
+            b.barh(i + dy, vals[k][dim], height=0.3, color=colour)
+            b.text(vals[k][dim] + 0.06, i + dy, f'{vals[k][dim]:.1f}', va='center', fontsize=9, color=INK)
+    b.set_yticks(range(len(names)), [n for _, n in names], fontsize=9.6)
+    b.set_ylim(len(names) - 0.5, -0.6)
+    b.set_xlim(0, 5.9)
+    b.set_xticks([1, 2, 3, 4, 5])
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, AQUA)]
+    b.legend(handles, ['faithfulness', 'coverage'], loc='upper right', frameon=False, fontsize=9, handlelength=1.1)
+    b.set_title('B  Judge scores, 1 to 5 (mean)')
+    clean(b)
+    c = axes[2]
+    items = [('Action items', llm['judge']['action_items']), ('Decisions', llm['judge']['decisions'])]
+    for i, (name, e) in enumerate(items):
+        for dy, field, colour in ((-0.17, 'precision', INK2), (0.17, 'recall', '#b5b5b5')):
+            c.barh(i + dy, e[field], height=0.3, color=colour)
+            c.text(e[field] + 0.015, i + dy, f'{field} {e[field]:.2f}', va='center', fontsize=9.3, color=INK)
+    c.set_yticks(range(2), [n for n, _ in items], fontsize=9.6)
+    c.set_ylim(1.6, -0.6)
+    c.set_xlim(0, 1)
+    c.set_title('C  Items vs the annotators\' lists')
+    clean(c)
+    x = left_title(fig, 'Meeting records from manual AMI transcripts: Claude against the baselines, and the judge checked', y=1.1)
+    note(fig, x, f"12 AMI test meetings with a human summary. A: against the human abstract (no 150-word limit for Claude, mean {llm['summary_words']:.0f} words). "
+                 f"B: the same model judged its own summaries\n(Claude) and four controlled variants of the human summary; it ranks the controls correctly but scores its own "
+                 "summaries above the human ones. C: matched on meaning by the judge.\nSources: results/extraction_anthropic.json, results/extraction_rules.json, results/ami_annotations.json.", y=-0.08)
+    save(fig, 'extraction')
+
+
 if __name__ == '__main__':
     overlap()
     summary_baselines()
@@ -319,3 +517,7 @@ if __name__ == '__main__':
     diarization()
     attribution()
     latency()
+    ami_asr()
+    ami_diarization()
+    ami_attribution()
+    extraction()

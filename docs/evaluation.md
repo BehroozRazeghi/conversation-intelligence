@@ -5,15 +5,18 @@
 This page reports every measurement behind the README, how it was made, and what it does not show.
 All numbers are in `results/`; each section names its file and the script that wrote it.
 
-Three kinds of evidence are kept apart:
+The evidence comes in four kinds, kept apart:
 
-1. **Real AMI annotations.** Computed from the human transcripts, speaker segments and summaries of the AMI
-   Meeting Corpus. No audio, no model, no randomness beyond a fixed seed.
-2. **AMI re-voiced.** A controlled audio benchmark built from AMI annotations with synthetic speech.
-3. **Runs that need your machine.** Real AMI audio, hosted services and language models. Scripts only.
+1. **AMI annotations.** The human transcripts, speaker segments and summaries alone. No audio, no model.
+2. **Real AMI recordings.** Recognition, diarization and speaker attribution on the headset-mix audio of the
+   16 test meetings, with the diarization threshold chosen on the 18 development meetings.
+3. **Records from a language model.** Claude on the manual transcripts, scored against the human summaries,
+   and a check of the LLM judge itself.
+4. **AMI re-voiced.** A controlled benchmark with synthetic speech that changes one thing at a time (overlap,
+   model size) and measures live-transcription latency and speech synthesis.
 
-The environment where the benchmarks ran had 2 CPU threads, no GPU, and network access limited to PyPI and
-GitHub, which is why the third group is not filled in.
+Groups 1 and 4 ran on a 2-thread cloud machine without GPU; groups 2 and 3 ran on an 8-thread Linux laptop
+with network access (no GPU). Section 5 lists what has not been measured.
 
 ## Metrics
 
@@ -117,7 +120,176 @@ meetings, decisions are rarely announced with "we decided"; they emerge over sev
 example in `examples/` flatters the rules because it was written the way people imagine meetings go. This is
 a negative result and the motivation for the language-model extractor.
 
-## 2. AMI re-voiced: a controlled audio benchmark
+## 2. Real AMI recordings
+
+Scripts: `benchmarks/ami_prepare.py`, `audio_bench.py`, `paired_asr.py`. Files: `results/ami_audio.json`,
+`results/ami_dev_diarization.json`, `results/ami_asr_paired.json`.
+
+The 16 test meetings of the pyannote AMI split, headset mix (the sum of the participants' close-talking
+microphones), 8.9 hours. References are the manual transcripts (85,717 words after normalisation)
+and the pyannote reference speaker segments, scored inside the official evaluation regions. Local models ran
+with `--threads 8` on a Linux laptop CPU; Deepgram Nova-3 ran through its pre-recorded API, and its speed is
+the wall-clock time per request including the upload. (The `threads` field in the result files records the
+scoring step, not these runs.) The AMI references contain every backchannel, false start and overlapped word,
+so WER on this data is high for every system.
+
+### Recognition
+
+![Recognition on real AMI](figures/ami_asr.png)
+
+| System | WER (95% interval) | Substitutions | Deletions | Insertions | Speed |
+|---|---|---|---|---|---|
+| Deepgram Nova-3 (hosted) | 22.3% (18.3% to 26.0%) | 6.1% | 13.8% | 2.4% | 173x, wall clock incl. upload |
+| Parakeet TDT 0.6B v2 (local) | 23.4% (18.9% to 27.6%) | 5.2% | 16.6% | 1.6% | 12.8x on 8 threads |
+| Whisper base.en (local) | 30.7% (25.4% to 35.6%) | 8.7% | 20.0% | 2.0% | 7.5x on 8 threads |
+
+Paired over the same meetings (`results/ami_asr_paired.json`):
+
+- Deepgram minus Parakeet: -1.1 points (95% paired interval -1.7 to -0.4); Deepgram was lower on 12 of 16 meetings. A real but small
+  difference: Deepgram deletes fewer words and inserts more.
+- Whisper base.en minus Parakeet: +7.3 points (95% paired interval +6.2 to +8.2); Whisper was worse on every meeting. The ranking of the local models
+  is the same as on synthetic speech.
+- The four EN2002 meetings (unscripted, fast, lively) are much harder than the scenario meetings: Parakeet
+  33.3% against 17.7%, Deepgram 31.3% against 17.1%.
+- Deleted words are 71% of Parakeet's errors: overlapped speech, backchannels and fragments the recognizer
+  does not write down. Whisper occasionally loops on fast speech until its token limit, which the runtime logs
+  as a warning.
+
+### Diarization, with the threshold chosen on development meetings
+
+![Diarization on real AMI](figures/ami_diarization.png)
+
+The local diarizer estimates the number of speakers by clustering, and the clustering threshold decides how
+readily two segments are merged. The 1.0 default (0.5) came from the upstream examples and worked on synthetic
+voices. On real meetings it split each person into many clusters, so the threshold was re-chosen on the 18 AMI
+development meetings (strict DER) and the test meetings were scored for every value tried:
+
+| Threshold | DER, development | DER, test (strict) | Missed | False alarm | Confusion | DER, test, collar 0.25 s | Speakers found per test meeting |
+|---|---|---|---|---|---|---|---|
+| 0.5 (1.0 default) | not run | 61.9% | 9.2% | 4.1% | 48.5% | 54.1% | 66.3 |
+| 0.7 | 41.8% | 39.4% | 9.2% | 4.1% | 26.1% | 31.2% | 21.4 |
+| 0.8 | 32.0% | 30.9% | 9.2% | 4.1% | 17.6% | 23.2% | 12.1 |
+| **0.9 (chosen on development, new default)** | 24.9% | 22.7% | 9.2% | 4.0% | 9.5% | 15.4% | 7.2 |
+| number of speakers given | not needed | 20.9% | 9.1% | 4.0% | 7.8% | 14.5% | 3.9 |
+
+The true number of speakers is 4 in 15 test meetings and 3 in one. The one-speaker-at-a-time floor on these
+meetings is 14.6%.
+
+- 0.9 was the best value on the development meetings (24.9%) and is the new default. On the test
+  meetings it gives 22.7% (18.5% to 27.0%), against 61.9% for the old default.
+- It is the edge of the range tried, and it still over-counts (about 7 speakers per meeting), so a higher
+  value may be better still. That is left for a later sweep on the development meetings.
+- Giving the number of speakers gives 20.9%, slightly better than any threshold and independent of it.
+- Missed speech (9.2%) is the same at every threshold: it is overlapped speech the segmentation model does not
+  assign to a second speaker, and false alarm is the same too. The threshold only moves speaker confusion.
+- Diarization ran at about 10x real time on 8 threads.
+
+### Speaker attribution
+
+![Attribution on real AMI](figures/ami_attribution.png)
+
+cpWER with Parakeet as the recognizer:
+
+| Strategy and speaker segments | cpWER (95% interval) | Plain WER of the same output |
+|---|---|---|
+| Reference speaker segments, word-level | 26.6% (21.4% to 31.5%) | 23.4% |
+| Reference speaker segments, per-turn | 23.0% (18.4% to 27.3%) | 23.0% |
+| Diarizer, number of speakers given, word-level | 33.2% (26.4% to 40.5%) | 23.4% |
+| Diarizer, threshold 0.9, word-level | 33.7% (26.5% to 40.4%) | 23.4% |
+| Diarizer, threshold 0.5, word-level | 101.9% (87.5% to 114.1%) | 23.4% |
+| Diarizer, threshold 0.5, per-turn | 109.9% (94.1% to 123.4%) | 25.7% |
+
+- With the default diarizer, attribution adds about 10 points to the error (33.7% against 23.4%). Recognition
+  errors remain the larger part, but attribution is the part a better diarizer or a known speaker count can fix.
+- With reference speaker segments, per-turn transcription beats word-level assignment: per-turn minus
+  word-level is -3.6 points (95% paired interval -4.3 to -2.8). Word-level assignment depends on word timestamps lining up
+  with segment boundaries, which they often do not around overlaps; per-turn transcription is attributed by
+  construction. On synthetic speech the two were not distinguishable.
+- With poor segments the order reverses: at threshold 0.5, per-turn minus word-level is
+  +8.0 points (95% paired interval +6.2 to +9.6), because every wrong boundary cuts words. The per-turn strategy was not
+  run with the 0.9 segments.
+- cpWER above 100% at threshold 0.5 is not an error in the metric: with dozens of false speakers, most words sit
+  in streams that match no real speaker and count once as missing and once as extra.
+
+## 3. Records from a language model
+
+Script: `benchmarks/extraction_bench.py`. Files: `results/extraction_anthropic.json`,
+`results/extraction_rules.json`.
+
+Claude (claude-haiku-5-5) extracted a record from the manual transcript of each of the 12 test meetings that have a
+human summary. The same model then served as the judge. Extraction used 258,901 input and 18,096 output
+tokens (7 s per meeting); the judge and its calibration used another 731,419 input tokens.
+
+### Against the human summaries
+
+| System (same 12 meetings) | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|---|---|---|---|
+| First 150 words of the meeting | 0.222 | 0.027 | 0.128 |
+| Utterances the annotators linked to their summary | 0.248 | 0.032 | 0.138 |
+| Rule-based extractor (this package) | 0.272 | 0.032 | 0.140 |
+| Claude (claude-haiku-5-5) | 0.361 | 0.075 | 0.192 |
+
+![Records](figures/extraction.png)
+
+Claude minus the rule-based extractor, ROUGE-1, paired over the 12 meetings: +8.8 points (95% interval
++5.8 to +11.9). Claude's summaries are written, not copied, and they are the only system here that
+clearly separates from the trivial baselines. Its summaries averaged 134 words; the extractive systems were
+limited to 150.
+
+| Record content | Claude | Rule-based |
+|---|---|---|
+| Decisions / action items / open questions per meeting | 3.2 / 2.1 / 3.0 | 4.4 / 12.0 / 0.3 |
+| Items dropped by the quote check | 0 of 100 | not applicable (rules quote by construction) |
+| Action items with an owner / a due date | 60% / 40% | 37% / 2% |
+
+Every item Claude returned quoted its turn correctly, so the repair round never ran. That was on manual
+transcripts; on recognized transcripts the quote check has more to do, and that run is listed in section 5.
+
+### Items against the annotators' lists (matched on meaning by the judge)
+
+| Item type | Precision | Recall |
+|---|---|---|
+| Action items | 0.44 | 0.45 |
+| Decisions | 0.62 | 0.34 |
+
+Roughly half of the extracted action items correspond to one the annotators wrote, and the model finds about
+half of theirs. Decisions are more precise, but only a third of the annotators' decisions are found. The annotators' lists are short and written
+at a coarser grain, so a lower bound on quality rather than a ceiling.
+
+### The judge, checked before it is trusted
+
+The judge scored four controlled variants of each human summary before scoring anything else
+(`evals/judge.py`):
+
+| Check | Correct | Ties |
+|---|---|---|
+| faithfulness: reference > swapped | 100% | 0% |
+| faithfulness: reference > corrupted | 67% | 25% |
+| coverage: reference > truncated | 92% | 8% |
+| coverage: reference > swapped | 92% | 8% |
+| faithfulness: truncated > swapped | 100% | 0% |
+
+| Summary judged | Faithfulness (1 to 5) | Coverage (1 to 5) |
+|---|---|---|
+| Another meeting's human summary | 1.1 | 1.2 |
+| Human summary with one false sentence | 2.5 | 2.5 |
+| First sentence of the human summary | 4.8 | 1.3 |
+| Human summary | 3.4 | 2.8 |
+| Claude's summary | 4.2 | 3.7 |
+
+- The judge separates the gross cases: another meeting's summary is always last, and a one-sentence summary is
+  faithful but scores low on coverage, as it should.
+- It misses a single planted false sentence a third of the time. Faithfulness scores are therefore optimistic.
+- It scores Claude's summaries above the human ones. Two explanations fit: the human abstracts were written by
+  annotators who also watched the meeting and include context the transcript does not state, and the judge is
+  the same model as the writer, which favours its own style. This run cannot separate them; judging with a model
+  from another family (`--judge-model`) is the next step.
+- It listed at least one unsupported claim in 58% of Claude's summaries.
+
+The defensible numbers in this section are the ones tied to human annotations (ROUGE, item precision and
+recall). The judge scores are useful for comparing systems under the same judge, not as absolute quality.
+
+## 4. AMI re-voiced: a controlled audio benchmark
 
 Scripts: `benchmarks/revoice.py`, `audio_bench.py`, `streaming_bench.py`, `tts_bench.py`.
 Files: `results/audio_benchmark.json`, `diarization_dev.json`, `streaming.json`, `tts.json`.
@@ -170,7 +342,7 @@ time on the no-overlap recordings, including voice activity detection.
 
 | System (audio with overlap unless noted) | DER strict | Missed | False alarm | Confusion | DER, collar 0.25 s | Speaker count correct |
 |---|---|---|---|---|---|---|
-| TitaNet-S, threshold 0.5 (default) | 15.0% | 6.3% | 0.5% | 8.2% | 8.8% | 9 of 16 |
+| TitaNet-S, threshold 0.5 (the 1.0 default) | 15.0% | 6.3% | 0.5% | 8.2% | 8.8% | 9 of 16 |
 | TitaNet-S, threshold 0.6 (best on development recordings) | 19.1% | 6.2% | 0.5% | 12.4% | 13.2% | 6 of 16 |
 | TitaNet-S, number of speakers given | 14.9% | 6.2% | 0.6% | 8.0% | 8.3% | 16 of 16 |
 | WeSpeaker ResNet34, threshold 0.6 | 16.0% | 6.2% | 0.6% | 9.1% | 9.6% | 6 of 16 |
@@ -187,11 +359,18 @@ re-voiced AMI development meetings (strict DER, audio with overlap):
 | TitaNet-S | 18.9% | 16.1% | 13.9% | 17.2% |  |
 | WeSpeaker ResNet34 |  | 18.5% | 14.0% | 15.5% | 16.9% |
 
-Both models were best at 0.6 on the development recordings, so 0.6 was the pre-selected setting. On the test
-recordings it was worse than the untuned default of 0.5 (19.1% against 15.0%). Four recordings were
-too few to choose a threshold, and the lesson is recorded here rather than hidden: the package default stays
-at 0.5, which is the upstream default and was not chosen on the test set. The 0.5 row is therefore not a tuned
-result, and the comparison between embedding models at 0.6 should be read as inconclusive.
+Both models were best at 0.6 on these four development recordings, but on the test recordings 0.6 was worse
+than 0.5 (19.1% against 15.0%). Four recordings were too few to choose a threshold, and the comparison between
+embedding models at 0.6 should be read as inconclusive.
+
+The real recordings (section 2) settled the question differently: there 0.5 split every speaker into many
+clusters and 0.9 was best on 18 real development meetings, so 0.9 is the default from version 1.1. On these
+synthetic voices, which are much more uniform than real ones, the same 0.9 merges almost everyone into one
+speaker (1.1 found per recording) and gives 44.0% DER with overlap and 43.4% without, against 15.0% and
+15.4% at 0.5. The threshold does not transfer between kinds of audio in either direction; the number of
+speakers does (with it given: 14.9% here, 20.9% on real meetings).
+The rows above keep threshold 0.5 because that is what the rest of this section was measured with. The
+lesson is the general one: tune on data that sounds like the deployment, not on the data that is easy to make.
 
 - Speaker confusion is the largest component. The speaker count was right in only
   9 of 16 recordings at the default threshold, but counting is not the main cause: with the true
@@ -213,8 +392,8 @@ cpWER with Parakeet as the recognizer:
 |---|---|---|
 | Word-level, reference speaker segments | 7.6% (6.6% to 9.0%) | 20.1% (15.5% to 24.7%) |
 | Per-turn, reference speaker segments | 7.4% (6.4% to 8.8%) | 18.4% (14.8% to 22.2%) |
-| Word-level, diarizer output (default) | 22.7% (16.7% to 29.2%) | 28.2% (21.6% to 35.5%) |
-| Per-turn, diarizer output (default) | 22.9% (16.9% to 29.6%) | 29.0% (22.7% to 36.0%) |
+| Word-level, diarizer output (threshold 0.5) | 22.7% (16.7% to 29.2%) | 28.2% (21.6% to 35.5%) |
+| Per-turn, diarizer output (threshold 0.5) | 22.9% (16.9% to 29.6%) | 29.0% (22.7% to 36.0%) |
 
 - With perfect speaker segments, attribution costs almost nothing: cpWER equals WER without overlap
   (7.6%) and is about one point above it with overlap.
@@ -267,60 +446,31 @@ Time to first audio is the time to synthesize the first sentence, so it grows wi
 sentence. Round-trip WER is a check that the speech is complete and intelligible to a recognizer, not a
 measure of naturalness.
 
-## 3. Runs that need your machine
+## 5. Not measured yet
 
-Nothing in this section has been measured for this release.
-
-### Real AMI audio
-
-```bash
-python benchmarks/ami_prepare.py --annotations $A --setup AMI-diarization-setup --out data/ami
-python benchmarks/audio_bench.py asr diar turns score --data data/ami --runs runs/ami --variants headset \
-    --asr local:parakeet-tdt-0.6b-v2 local:whisper-base.en --diarizers local:titanet-small@0.5 --out results/ami_audio.json
-```
-
-This downloads the headset-mix recordings of the 16 test meetings (about 1 GB), builds references from the
-manual transcripts and the pyannote reference segments, and runs the same stages. Every stage caches per
-recording, so the run can be interrupted. At the default 2 threads expect one to two hours per local
-recognizer for the 9 hours of audio; pass `--threads 8` on a larger machine. Add `deepgram:nova-3` to
-`--asr` (needs `DEEPGRAM_API_KEY`; the whole test set is uploaded)
-and `pyannote` to `--diarizers` (needs `pyannote.audio` and `HF_TOKEN`) to compare with the hosted and larger
-systems. Use `--split dev` in `ami_prepare.py` to tune the clustering threshold on real development audio.
-
-One caveat for reading those results: AMI reference transcripts include every overlapped word, backchannel
-and fragment, so WER on the headset mix is high for every system.
-
-### Extraction and judging with a language model
-
-```bash
-python benchmarks/extraction_bench.py --annotations $A --backend anthropic --judge --calibrate --dry-run
-python benchmarks/extraction_bench.py --annotations $A --backend anthropic --judge --calibrate
-```
-
-For the 12 test meetings with a human summary this reports: ROUGE against the abstract; the number of
-decisions, action items and open questions per meeting; how many items the quote check dropped; the share of
-action items with an owner and a due date; judge scores for faithfulness and coverage on a 1 to 5 rubric; and
-precision and recall of extracted action items and decisions against the ones the annotators wrote, matched
-on meaning by the judge.
-
-`--calibrate` first tests the judge itself on summaries whose quality is known by construction: the human
-summary, its first sentence only (faithful, incomplete), the human summary with one sentence swapped in from
-another meeting (one false claim), and the human summary of a different meeting. It reports how often the
-judge orders each pair correctly. A judge that scores the swapped summary as faithful, or cannot tell the
-truncated one from the full one, should not be trusted on model output, whatever its average scores look
-like. The rubric and the checks are in `evals/judge.py`.
-
-The extraction and judge code paths are covered by tests with a scripted model. What a real model does on AMI
-is unknown until this is run.
+- **pyannote.audio Community-1.** The `--diarizer pyannote` back end is implemented and unit-tested; it needs
+  `pip install pyannote.audio` and a Hugging Face token. On a CPU it is slow for nine hours of audio:
+  `python benchmarks/audio_bench.py diar score --data data/ami --runs runs/ami --variants headset --diarizers pyannote`.
+- **End to end.** Records extracted from recognized and diarized transcripts rather than manual ones. The
+  difference between the two is the honest measure of the whole product.
+- **An independent judge.** The judge was the same model as the extractor. Re-run with
+  `--judge-model <other model>`; judge outputs are cached per judge model, the extractions are reused.
+- **A higher clustering threshold, or none.** 0.9 was the edge of the range tried on the development meetings,
+  and the same value merges synthetic voices: a speaker-count estimate that does not depend on one threshold
+  would be more robust.
+- **Speech separation** for overlapped speech; there is no such stage yet.
 
 ## Threats to validity
 
-- **Synthetic audio.** Discussed above. It affects recognizers and embedding models differently from real
-  speech, so even rankings should be confirmed on real audio before a decision that matters.
-- **Small samples.** Sixteen five-minute recordings. Intervals are wide where recordings differ (overlap,
-  diarization). Differences inside the intervals are not findings.
-- **One reference per summary.** ROUGE against a single human abstract penalises valid alternatives.
-- **Annotation as ground truth.** The decision and action links are one annotator's judgement.
-- **Timing.** Speeds were measured on a shared 2-thread machine and vary by tens of percent between runs.
-- **Test-set exposure.** The diarization threshold story above involved looking at test results for two
-  settings. No setting in the package was chosen on the test recordings.
+- **Synthetic audio.** Section 4 uses synthetic speech; the threshold story shows it can mislead a setting
+  that real audio then corrects. Its rankings of recognizers did hold on real audio.
+- **Small samples.** Sixteen test meetings and twelve summaries. Intervals are wide where meetings differ;
+  differences inside the intervals are not findings. Paired intervals are reported where two systems are
+  compared on the same meetings.
+- **One reference per summary.** ROUGE against a single human abstract penalises valid alternatives, and the
+  annotators' item lists are one person's reading of each meeting.
+- **Judge bias.** The judge favoured its own model's summaries over the human ones (section 3).
+- **Timing.** Speeds come from two different machines (2-thread cloud machine for section 4, 8-thread laptop for
+  section 2) and vary by tens of percent between runs. Deepgram's time includes the upload.
+- **Test-set exposure.** All diarization thresholds were also scored on the test meetings and are reported, but
+  the default was chosen on the development meetings only. Nothing else in the package was set using test data.
